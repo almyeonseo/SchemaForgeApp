@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchemaForge — 암호 같은 컬럼명에 업무의 이름을</title>
+<meta name="description" content="데이터베이스의 테이블과 컬럼에 업무 이름과 설명을 붙이고 Excel 정의서로 내보내는 무료 데스크톱 앱. SQL Server, MariaDB, MySQL, PostgreSQL, Oracle을 지원합니다.">
+<meta property="og:title" content="SchemaForge — 암호 같은 컬럼명에 업무의 이름을">
+<meta property="og:description" content="테이블과 컬럼에 업무 이름을 붙이고 Excel 정의서로 내보내는 무료 데스크톱 앱">
+<meta property="og:image" content="https://almyeonseo.github.io/SchemaForgeApp/images/main-screen.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="images/logo-small.svg">
+<meta name="theme-color" content="#171c22" media="(prefers-color-scheme: dark)" data-dark>
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 색은 앱의 라이트·다크 테마(App.axaml)와 로고에서 가져왔다. 파랑은 누를 수 있는 것, 주황은 이제 막 붙인 이름에만 쓴다. */
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --wash: #f4f6f8; --rule: #dce2e8; --edge: #7d8894; --ink: #18202a; --soft: #55606c;
+  --blue: #1a5fb4; --deep: #134987; --link: #1a5fb4; --pick: #dbe8f7;
+  --tile: #17202b; --cream: #f7f4ef; --cream-rule: #ddd6ca; --tag: #db4f22;
+  --tag-small: #c94419; /* 작은 흰 글자의 대비가 4.5를 넘도록 로고 주황보다 진하다 */
+  --dirty: #fdf3ea; --bar: #d4660e; --dirty-ink: #9c4600; --missing: #7a5800;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: D2Coding, "IBM Plex Mono", Consolas, Menlo, "IBM Plex Sans KR", "Malgun Gothic", monospace;
+  --gut: clamp(20px, 5vw, 72px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+body { margin: 0; font: 400 17px/1.7 var(--sans); color: var(--ink); background: var(--paper); word-break: keep-all; overflow-wrap: break-word; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2 { font-weight: 700; letter-spacing: -.035em; line-height: 1.2; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.5rem); }
+h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.4; }
+a { color: var(--link); text-underline-offset: 3px; }
+code { font-family: var(--mono); font-size: .92em; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.in { max-width: 1320px; margin: 0 auto; padding-inline: var(--gut); }
+.band { padding-block: clamp(80px, 11vw, 160px); }
+.text { color: var(--soft); max-width: 36em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; font-weight: 600; text-decoration: none; background: var(--blue); color: #fff; border: 1px solid var(--blue); border-radius: 4px; cursor: pointer; white-space: nowrap; transition: background .15s; }
+.btn:hover { background: var(--deep); }
+.btn.line { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.line:hover { background: var(--ink); color: var(--paper); }
+
+/* 머리 */
+.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.top .in { max-width: none; height: 60px; display: flex; align-items: center; gap: 32px; padding-inline: clamp(16px, 2.5vw, 36px); }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+.logo img { display: block; width: 32px; height: 32px; }
+.top nav { margin-left: auto; display: flex; gap: 28px; font-size: .95rem; }
+.top nav a { color: var(--soft); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+.top .btn { min-height: 38px; padding: 0 18px; font-size: .95rem; }
+@media (max-width: 360px) { .top .in { gap: 12px; } .top .btn { padding: 0 12px; } }
+
+.theme { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin-inline: -12px; border-radius: 4px; color: var(--soft); }
+.theme[hidden] { display: none; }
+.theme:hover { background: var(--wash); color: var(--ink); }
+.theme:focus-within { outline: 3px solid var(--link); }
+.theme select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.theme option { color: var(--ink); background: var(--paper); }
+
+/* 첫 화면: 화면 전체가 표이고, 소개 문구는 그 안의 병합된 칸이다 */
+.sheet { display: grid; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); grid-auto-rows: minmax(46px, auto); background: var(--wash); border-bottom: 1px solid var(--rule); overflow: hidden; }
+.cell { position: relative; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); overflow: hidden; transition: background .5s; }
+.cell span { position: absolute; inset: 0; display: flex; align-items: center; padding-inline: 14px; white-space: nowrap; transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .25s; }
+.cell .r { font: 400 13px var(--mono); color: var(--soft); }
+.cell .k { font-size: 15px; font-weight: 600; color: var(--ink); transform: translateY(100%); opacity: 0; }
+.cell.named { background: var(--paper); }
+.cell.named .r { transform: translateY(-100%); opacity: 0; }
+.cell.named .k { transform: none; opacity: 1; }
+.cell.fresh .k { inset: 5px 8px 5px 5px; padding-left: 28px; color: #fff; background: radial-gradient(circle at 17px 50%, #fff 3px, var(--tag-small) 3.5px); clip-path: polygon(0 50%, 11px 0, 100% 0, 100% 100%, 11px 100%); }
+.merged { background: var(--paper); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; align-items: center; }
+.pitch { padding: clamp(28px, 4vw, 60px) clamp(20px, 4vw, 60px); }
+.pitch h1 { font-size: clamp(2.35rem, 5.4vw, 4.9rem); line-height: 1.14; }
+.pitch h1 b { display: inline-block; font-weight: inherit; color: #fff; line-height: 1.1; margin: .08em .06em 0 -.06em; padding: .06em .22em .1em .82em; border-radius: .1em; background: radial-gradient(circle at .5em 50%, #fff .1em, var(--tag) .11em); clip-path: polygon(0 50%, .36em 0, 100% 0, 100% 100%, .36em 100%); }
+.pitch .text { margin: 24px 0 32px; font-size: 1.14rem; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.meta { margin-top: 24px; font-size: .92rem; color: var(--soft); }
+.meter { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 0 clamp(16px, 2.5vw, 36px); background: var(--paper); font-size: .92rem; color: var(--soft); min-height: 46px; }
+.meter div { flex: 0 1 220px; height: 6px; background: var(--rule); }
+.meter div i { display: block; height: 100%; width: 0; background: var(--blue); transition: width .3s; }
+.meter output { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 3em; }
+.meter .hint { margin-left: auto; }
+
+/* 만든 이유 */
+.why { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 96px); align-items: end; }
+.why .text + .text { margin-top: 16px; }
+
+.app { margin-top: clamp(56px, 7vw, 104px); }
+.app .crop { border-color: var(--edge); }
+
+/* 체험 */
+.try { background: var(--wash); border-block: 1px solid var(--rule); }
+.lead2 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 60px; margin-bottom: 48px; }
+.lead2 .text { max-width: 30em; }
+.lab { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); background: var(--paper); border: 1px solid var(--edge); }
+.pane { min-width: 0; display: flex; flex-direction: column; }
+.pane + .pane { border-left: 1px solid var(--rule); }
+.bar { min-height: 56px; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; border-bottom: 1px solid var(--rule); }
+.bar b { font-weight: 600; }
+.bar .cnt.on { color: var(--dirty-ink); font-weight: 600; }
+.bar .cnt { color: var(--soft); font-size: .92rem; margin-right: auto; }
+.mini { min-height: 38px; padding: 0 14px; background: var(--paper); border: 1px solid var(--edge); font-size: .92rem; font-weight: 500; border-radius: 4px; cursor: pointer; }
+.mini:hover:not(:disabled) { border-color: var(--ink); }
+.mini.go { background: var(--blue); border-color: var(--blue); color: #fff; }
+.mini.go:hover:not(:disabled) { background: var(--deep); }
+.mini:disabled { opacity: .45; cursor: default; }
+.ed { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .95rem; }
+.ed th { text-align: left; font-weight: 500; font-size: .85rem; color: var(--soft); padding: 8px 14px; border-bottom: 1px solid var(--rule); }
+.ed th:nth-child(1) { width: 27%; } .ed th:nth-child(2) { width: 27%; }
+.ed td { padding: 0; border-bottom: 1px solid var(--rule); height: 48px; }
+.ed td:first-child { padding: 0 14px; font: 400 13.5px var(--mono); overflow: hidden; text-overflow: ellipsis; }
+.ed td + td { border-left: 1px solid var(--rule); }
+.ed input { width: 100%; height: 48px; padding: 0 14px; border: 0; background: transparent; }
+.ed input::placeholder { color: var(--soft); font-weight: 400; }
+.ed td:nth-child(2) input { font-weight: 600; }
+.ed input:focus { outline: 2px solid var(--link); outline-offset: -2px; background: var(--paper); }
+.ed tr.chg { background: var(--dirty); }
+.ed tr.chg td:first-child { box-shadow: inset 3px 0 var(--bar); }
+.say { padding: 12px 16px; font-size: .92rem; color: var(--soft); min-height: 50px; margin-top: auto; }
+.tabs { display: flex; border-bottom: 1px solid var(--rule); min-height: 56px; }
+.tabs button { flex: 1; border: 0; background: transparent; padding: 0 8px; font-size: .95rem; font-weight: 500; color: var(--soft); cursor: pointer; border-bottom: 3px solid transparent; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--blue); }
+.out { flex: 1; min-height: 400px; display: flex; flex-direction: column; }
+.out[hidden] { display: none; }
+.out pre { margin: 0; padding: 18px; font: 400 13.5px/1.75 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; max-height: 400px; overflow: auto; }
+.pick { display: flex; align-items: center; gap: 12px; padding: 10px 18px; border-bottom: 1px solid var(--rule); font-size: .92rem; color: var(--soft); }
+.pick select { min-height: 36px; border-radius: 4px; border: 1px solid var(--edge); background: var(--paper); padding: 0 8px; color: var(--ink); }
+.form { margin: 18px; overflow-x: auto; }
+.form table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.form th, .form td { border: 1px solid var(--edge); padding: 6px 9px; text-align: left; }
+.form th { background: var(--wash); font-weight: 600; white-space: nowrap; }
+.form .ttl { text-align: center; font-size: 1.05rem; padding: 10px; background: var(--paper); }
+.form table + table { margin-top: -1px; }
+.form td.no { color: var(--missing); }
+
+/* 실제 화면 */
+.crop { position: relative; overflow: hidden; aspect-ratio: var(--w) / var(--h); border: 1px solid var(--rule); background: #fff; }
+.crop img { position: absolute; max-width: none; height: auto; width: calc(var(--iw) / var(--w) * 100%); left: calc(var(--x) / var(--w) * -100%); top: calc(var(--y) / var(--h) * -100%); }
+.views { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(56px, 7vw, 100px) clamp(24px, 3vw, 48px); margin-top: clamp(48px, 6vw, 88px); }
+.views figure { grid-column: span 6; }
+.views .wide { grid-column: 1 / -1; display: grid; grid-template-columns: 4fr 8fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+.views .wide > .crop { order: 2; }
+.views figcaption h3 { margin-bottom: 8px; }
+.views figcaption p { color: var(--soft); max-width: 32em; }
+.views figure:not(.wide) figcaption { margin-top: 24px; }
+
+/* 저장 */
+.safe { background: var(--cream); }
+.safe .in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+.safe .in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.safe .crop + .crop { margin-top: 20px; }
+.safe dl { margin-top: 40px; }
+.safe dl div { padding: 18px 0; border-top: 1px solid var(--cream-rule); }
+.safe dt { font-weight: 600; font-size: 1.1rem; }
+.safe dd { color: var(--soft); }
+
+/* § */
+.sect { text-align: center; }
+.sect .text { margin: 20px auto 0; }
+.anat { display: inline-flex; flex-wrap: wrap; justify-content: center; margin: clamp(48px, 6vw, 80px) auto; font-size: clamp(1.5rem, 4.3vw, 3.7rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.3; }
+.anat span { padding: .18em .3em; }
+.anat small { display: block; margin-top: .9em; padding-top: 10px; border-top: 1px solid var(--ink); font-size: .95rem; font-weight: 500; letter-spacing: 0; color: var(--soft); }
+.anat .s i { font-style: normal; background: var(--tag); color: #fff; padding: 0 .22em; border-radius: .08em; }
+.spots { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); text-align: left; }
+.spots div { padding: 24px 28px; }
+.spots div + div { border-left: 1px solid var(--rule); }
+.spots dt { color: var(--soft); font-size: .95rem; }
+.spots dd { font: 500 1.05rem var(--mono); margin-top: 4px; }
+
+/* 나머지 기능 */
+.more { display: grid; grid-template-columns: 4fr 8fr; gap: 40px clamp(32px, 6vw, 96px); }
+.more dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 4vw, 56px); }
+.more dl div { border-top: 1px solid var(--rule); padding: 20px 0 28px; }
+.more dt { font-weight: 600; font-size: 1.08rem; }
+.more dd { color: var(--soft); }
+
+/* 지원 범위 */
+.scope { background: var(--wash); border-block: 1px solid var(--rule); }
+.roll { overflow-x: auto; margin-top: 48px; background: var(--paper); border: 1px solid var(--edge); }
+.mx { width: 100%; min-width: 720px; border-collapse: collapse; }
+.mx th, .mx td { padding: 12px 18px; text-align: left; border-top: 1px solid var(--rule); }
+.mx td, .mx thead th + th { border-left: 1px solid var(--rule); }
+.mx thead th { border-top: 0; font-weight: 600; }
+.mx tbody th { font-weight: 500; white-space: nowrap; }
+.mx .w { background: var(--pick); font-weight: 600; }
+.mx .x { color: var(--soft); }
+.note { margin-top: 18px; font-size: .95rem; color: var(--soft); max-width: 52em; }
+
+/* 질문 */
+.qa { display: grid; grid-template-columns: 4fr 8fr; gap: 32px clamp(32px, 6vw, 96px); }
+.qa details { border-top: 1px solid var(--rule); }
+.qa details:last-child { border-bottom: 1px solid var(--rule); }
+.qa summary { list-style: none; cursor: pointer; padding: 20px 0; font-weight: 600; font-size: 1.1rem; display: flex; justify-content: space-between; gap: 20px; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; font: 400 1.5rem/1.2 var(--mono); color: var(--link); }
+.qa details[open] summary::after { content: "−"; }
+.qa summary:hover { color: var(--link); }
+.qa details p { color: var(--soft); padding-bottom: 24px; max-width: 42em; }
+
+/* 내려받기 */
+.get { background: var(--tile); color: #fff; border-top: 1px solid var(--rule); }
+.get .mark { display: block; width: 88px; height: 88px; margin: 0 0 28px -4px; }
+.get .text { color: #cbd4dc; margin-top: 18px; }
+.files { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 48px; background: var(--paper); border-radius: 4px; overflow: hidden; }
+.files a { padding: 26px; color: var(--ink); text-decoration: none; display: flex; flex-direction: column; min-width: 0; }
+.files a + a { border-left: 1px solid var(--rule); }
+.files a:hover { background: var(--pick); }
+.files a.mine { background: var(--blue); color: #fff; }
+.files a.mine:hover { background: var(--deep); }
+.files b { font-size: 1.3rem; font-weight: 600; letter-spacing: -.02em; }
+.files span { font-size: .95rem; }
+.files em { font: 400 .8rem/1.5 var(--mono); margin-top: 28px; overflow-wrap: anywhere; }
+.first { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 40px; margin-top: 32px; font-size: .95rem; }
+.first { color: #cbd4dc; } .first b { color: #fff; } .first a { color: #74b3f2; }
+
+footer { background: var(--tile); border-top: 1px solid #343d47; color: #a5b0bb; font-size: .95rem; }
+footer .in { padding-block: 40px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+footer .logo { color: #fff; margin-right: auto; }
+footer a { color: inherit; }
+
+@media (max-width: 960px) {
+  .top nav { display: none; }
+  .top .logo { margin-right: auto; }
+  .why, .lab, .safe .in, .more, .qa, .views .wide { grid-template-columns: minmax(0, 1fr); }
+  .views .wide > .crop { order: 0; }
+  .views figure { grid-column: 1 / -1; }
+  .views .wide { gap: 24px; }
+  .pane + .pane { border-left: 0; border-top: 1px solid var(--rule); }
+  .files { grid-template-columns: 1fr 1fr; }
+  .files a:nth-child(3) { border-left: 0; }
+  .files a:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .first { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .cell span { padding-inline: 10px; }
+  .cell .r { font-size: 11.5px; } .cell .k { font-size: 14px; }
+  .meter .hint { display: none; }
+  .more dl, .spots, .files { grid-template-columns: 1fr; }
+  .spots div + div { border-left: 0; border-top: 1px solid var(--rule); }
+  .files a + a { border-left: 0; border-top: 1px solid var(--rule); }
+  .files em { margin-top: 10px; }
+  .ed input { padding: 0 8px; font-size: 16px; } .ed td:first-child, .ed th { padding-inline: 8px; }
+  .ed td:first-child { font-size: 11px; }
+  .ed th:nth-child(1) { width: 29%; }
+  .bar { gap: 8px; padding-inline: 10px; } .bar .mini { padding: 0 10px; }
+  /* 넓은 스크린샷은 글자가 읽히게 핵심 부분만 확대한다 */
+  .c-app { --x: 384 !important; --y: 100 !important; --w: 480 !important; --h: 372 !important; }
+  .c-cov { --w: 520 !important; --h: 330 !important; }
+  .c-con { --w: 510 !important; }
+  .c-his { --w: 470 !important; }
+  .anat { flex-direction: column; align-items: center; font-size: 1.7rem; }
+  .anat small { margin-top: .3em; border: 0; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+<style data-dark media="(prefers-color-scheme: dark)">
+:root {
+  color-scheme: dark;
+  --paper: #171c22; --wash: #1e242b; --rule: #343d47; --edge: #76828f; --ink: #e4e9ee; --soft: #a5b0bb;
+  --blue: #2c6fbc; --deep: #24599a; --link: #74b3f2; --pick: #24415f;
+  --tile: #1e242b; --cream: #1e242b; --cream-rule: #343d47;
+  --dirty: #2e261f; --bar: #ef9245; --dirty-ink: #f5ae72; --missing: #e2bc58;
+}
+</style>
+<script>
+/* 테마: 다크용 요소(data-dark)의 media를 바꿔 켜고 끈다. 화면이 그려지기 전에 불러야 깜빡이지 않는다. */
+let theme = 'system';
+try { theme = localStorage.getItem('theme') || theme; } catch { /* 저장소가 막히면 이번 방문만 */ }
+function applyTheme() {
+  const media = { light: 'not all', dark: 'all' }[theme] || '(prefers-color-scheme: dark)';
+  document.querySelectorAll('[data-dark]').forEach(e => { e.media = media; });
+}
+applyTheme();
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#main"><picture><source srcset="images/logo-dark.svg" media="(prefers-color-scheme: dark)" data-dark><img src="images/logo.svg" width="48" height="48" alt=""></picture>SchemaForge</a>
+    <nav aria-label="주 메뉴">
+      <a href="#try">체험</a>
+      <a href="#views">화면</a>
+      <a href="#safe">저장</a>
+      <a href="#scope">지원 범위</a>
+      <a href="#qa">질문</a>
+      <a href="docs/">설명서</a>
+    </nav>
+    <label class="theme" title="테마" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      <select id="theme" aria-label="테마">
+        <option value="system">시스템 설정 따르기</option>
+        <option value="light">라이트</option>
+        <option value="dark">다크</option>
+      </select>
+    </label>
+    <a class="btn" href="#get">내려받기</a>
+  </div>
+</header>
+<script>
+applyTheme();
+{
+  const pick = document.getElementById('theme');
+  pick.value = theme;
+  if (!pick.value) pick.value = theme = 'system';
+  pick.onchange = () => {
+    theme = pick.value;
+    applyTheme();
+    try { localStorage.setItem('theme', theme); } catch { /* 저장소가 막히면 이번 방문만 */ }
+  };
+  pick.parentElement.hidden = false;
+}
+</script>
+
+<main id="main">
+
+<section class="sheet" id="sheet" aria-label="소개">
+  <div class="merged" id="merged">
+    <div class="pitch" id="pitch">
+      <h1>암호 같은 컬럼명에<br><b>업무의 이름</b>을.</h1>
+      <p class="text">SchemaForge는 테이블과 컬럼에 업무에서 부르는 이름과 설명을 붙이고, 그대로 Excel 정의서로 내보내는 데스크톱 앱입니다.</p>
+      <div class="acts">
+        <a class="btn" id="cta" href="#get">무료로 내려받기</a>
+        <a class="btn line" href="#try">직접 붙여 보기</a>
+      </div>
+      <p class="meta">SQL Server, MariaDB, MySQL, PostgreSQL, Oracle<br>Windows, macOS, Linux</p>
+    </div>
+  </div>
+  <div class="meter" id="meter" aria-hidden="true" hidden>
+    <span>작성률</span><div><i id="fill"></i></div><output id="pct">0%</output>
+    <span class="hint">표 위로 마우스를 움직이면 이름이 붙습니다</span>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in why">
+    <h2>정의서를 내기 직전에야 빈칸을 한꺼번에 채우고 있다면.</h2>
+    <div>
+      <p class="text">어디가 비었는지 찾고, 같은 컬럼이 테이블마다 다르게 적히지 않았는지 맞추고, 고친 값을 확인한 뒤 DB에 넣습니다. 정의서나 인수인계를 앞두면 늘 같은 일을 하게 됩니다.</p>
+      <p class="text">SchemaForge는 이 일을 한 화면에서 끝내려고 만들었습니다.</p>
+    </div>
+  </div>
+  <figure class="in app"><div class="crop c-app" style="--x:0;--y:0;--w:1440;--h:820;--iw:1440;--ih:820"><img src="images/main-screen.png" width="1440" height="820" loading="lazy" alt="SchemaForge 메인 화면. 왼쪽 탐색기의 테이블 옆에 붙인 이름이 보이고, 오른쪽 표에서 컬럼마다 이름과 설명을 고칩니다. 고친 행은 노란색입니다."></div></figure>
+</section>
+
+<section class="band try" id="try">
+  <div class="in">
+    <div class="lead2">
+      <h2>한 번 붙이면<br>모두 바뀝니다.</h2>
+      <p class="text">왼쪽 표의 이름과 설명을 고쳐 보세요. 저장할 SQL과 정의서, 코드 주석이 함께 바뀝니다.</p>
+    </div>
+    <div class="lab">
+      <div class="pane">
+        <div class="bar">
+          <b>dbo.Orders</b><span class="cnt" id="cnt" aria-live="polite"></span>
+          <button type="button" class="mini" id="auto">빈칸 채우기</button>
+          <button type="button" class="mini go" id="save">저장</button>
+        </div>
+        <table class="ed">
+          <thead><tr><th scope="col">컬럼명</th><th scope="col">이름</th><th scope="col">설명</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="say" id="say" role="status"></p>
+      </div>
+      <div class="pane">
+        <div class="tabs" role="tablist" aria-label="결과">
+          <button type="button" role="tab" id="t0" aria-controls="o0" aria-selected="true">변경분 SQL</button>
+          <button type="button" role="tab" id="t1" aria-controls="o1" aria-selected="false" tabindex="-1">Excel 정의서</button>
+          <button type="button" role="tab" id="t2" aria-controls="o2" aria-selected="false" tabindex="-1">C# 클래스</button>
+        </div>
+        <div class="out" role="tabpanel" id="o0" aria-labelledby="t0">
+          <div class="pick"><label for="dbms">DBMS</label>
+            <select id="dbms"><option value="ms">MS SQL Server</option><option value="my">MariaDB, MySQL</option><option value="pg">PostgreSQL</option><option value="or">Oracle</option></select>
+          </div>
+          <pre id="sql" tabindex="0" aria-label="변경분 SQL"></pre>
+        </div>
+        <div class="out" role="tabpanel" id="o1" aria-labelledby="t1" hidden>
+          <div class="form">
+            <table>
+              <tr><td class="ttl" colspan="4"><b>테이블 정의서</b></td></tr>
+              <tr><th>단계</th><td>설계</td><th>작업</th><td>DB 설계</td></tr>
+              <tr><th>버전</th><td>1.0</td><th>작성일</th><td id="today"></td></tr>
+              <tr><th>테이블명</th><td>Orders</td><th>이름</th><td>주문</td></tr>
+            </table>
+            <table>
+              <thead><tr><th>번호</th><th>컬럼명</th><th>이름</th><th>타입</th><th>설명</th></tr></thead>
+              <tbody id="def"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="out" role="tabpanel" id="o2" aria-labelledby="t2" hidden><pre id="cs" tabindex="0" aria-label="C# 클래스"></pre></div>
+      </div>
+    </div>
+    <p class="note">앱의 동작을 줄여서 보여 드리는 체험판입니다. 입력한 값은 이 브라우저 밖으로 나가지 않습니다. 실제 스크립트에는 이전 값 주석과 트랜잭션 처리가 더 들어가고, 정의서와 코드의 세부 모양은 다를 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="band" id="views">
+  <div class="in">
+    <h2>빈칸은 드러나고,<br>이름은 하나로 모입니다.</h2>
+    <div class="views">
+      <figure class="wide">
+        <div class="crop c-cov" style="--x:340;--y:97;--w:938;--h:480;--iw:1280;--ih:760"><img src="images/coverage.png" width="1280" height="760" loading="lazy" alt="작성률 화면. 테이블 85%, 컬럼 73%처럼 종류마다 작성률이 나오고 아래에 채울 곳이 남은 테이블이 보입니다."></div>
+        <figcaption><h3>얼마나 비었는지 숫자로 봅니다</h3><p>DB마다 작성률과 이름이 없는 개체, 이름이 갈린 컬럼을 모아 보여 줍니다. 날마다의 추이도 남고 Excel 보고서로 저장할 수 있습니다.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="crop" style="--x:340;--y:137;--w:560;--h:290;--iw:1280;--ih:760"><img src="images/column-name-document.png" width="1280" height="760" loading="lazy" alt="UserId 컬럼의 이름이 테이블마다 사용자번호와 회원번호로 갈린 것을 한 화면에 모은 모습."></div>
+        <figcaption><h3>같은 컬럼은 같은 이름으로</h3><p><code>UserId</code>가 어디서는 사용자번호, 어디서는 회원번호라면 한 화면에 모아 맞춥니다. 빈 컬럼에는 이미 쓰인 이름을 제안합니다.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="crop" style="--x:345;--y:142;--w:560;--h:290;--iw:1280;--ih:760"><img src="images/erd.png" width="1280" height="760" loading="lazy" alt="주문 테이블이 상품과 사용자 테이블을 참조하는 관계를 등록한 이름으로 그린 ERD."></div>
+        <figcaption><h3>붙인 이름으로 관계를 읽습니다</h3><p>테이블 하나와 외래키로 바로 이어진 테이블을 등록한 이름으로 그립니다. 처음 보는 DB의 앞뒤 관계를 파악하기 좋습니다.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band safe" id="safe">
+  <div class="in">
+    <div>
+      <h2>고친 것만,<br>확인한 뒤에.</h2>
+      <dl>
+        <div><dt>바뀐 행만 저장합니다</dt><dd>파일에서 가져온 값도 표에서 확인하고 저장을 눌러야 DB에 들어갑니다.</dd></div>
+        <div><dt>겹치면 먼저 묻습니다</dt><dd>내가 불러온 뒤 다른 사람이 저장했다면 항목마다 남길 값을 고르게 합니다.</dd></div>
+        <div><dt>되돌릴 수 있습니다</dt><dd>이 PC에서 저장한 이전 값과 새 값을 1년 동안 남깁니다.</dd></div>
+        <div><dt>권한이 없으면 스크립트로</dt><dd>DB에 쓰지 않고 SQL 파일로 내보내 DBA에게 맡길 수 있습니다.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="crop c-con" style="--x:0;--y:0;--w:900;--h:190;--iw:900;--ih:520"><img src="images/conflict-dialog.png" width="900" height="520" loading="lazy" alt="저장 충돌 창. 불러온 값, 서버의 현재 값, 내 입력값을 나란히 놓고 항목마다 남길 값을 고릅니다."></div>
+      <div class="crop c-his" style="--x:341;--y:322;--w:860;--h:122;--iw:1280;--ih:760"><img src="images/save-history.png" width="1280" height="760" loading="lazy" alt="저장 이력. 저장한 항목마다 이전 이름과 새 이름, 이전 설명과 새 설명이 나란히 보입니다."></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sect">
+  <div class="in">
+    <h2>이름은 DB 안에 남습니다.</h2>
+    <p class="text">DBMS가 원래 코멘트를 두는 자리에 이름과 설명을 한 줄로 저장합니다. 별도 서버가 없고, 쓰시던 다른 DB 도구에서도 같은 값이 보입니다.</p>
+    <div class="anat">
+      <span class="n">주문<small>이름</small></span><span class="s"><i>§</i><small>구분자</small></span><span>주문 내역을 담는 테이블<small>설명</small></span>
+    </div>
+    <dl class="spots">
+      <div><dt>MS SQL Server</dt><dd>MS_Description</dd></div>
+      <div><dt>MariaDB, MySQL</dt><dd>COMMENT</dd></div>
+      <div><dt>PostgreSQL, Oracle</dt><dd>COMMENT ON</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in more">
+    <h2>매일 쓰는 일까지.</h2>
+    <dl>
+      <div><dt>Excel에서 붙여넣기</dt><dd>복사한 이름과 설명 열을 그대로 붙입니다. 빈 셀은 있던 값을 지우지 않습니다.</dd></div>
+      <div><dt>다른 DB, 파일과 비교</dt><dd>개발 DB나 내보내 둔 파일을 기준으로 다르거나 빈 항목만 모읍니다.</dd></div>
+      <div><dt>찾아 바꾸기</dt><dd>보이는 행의 이름과 설명을 한꺼번에 바꿉니다.</dd></div>
+      <div><dt>SQL 편집기</dt><dd>조회 결과를 정렬하고 거른 뒤 Excel이나 CSV로 저장합니다.</dd></div>
+      <div><dt>코드 복사</dt><dd>이름과 설명을 주석으로 단 C#, Java 클래스를 복사합니다.</dd></div>
+      <div><dt>DB 탐색기</dt><dd>같은 서버의 DB를 한 번에 펼치고 붙인 이름으로도 찾습니다.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band scope" id="scope">
+  <div class="in">
+    <h2>다섯 DBMS를 지원합니다.</h2>
+    <div class="roll" tabindex="0" role="region" aria-label="DBMS별 코멘트 지원 표">
+      <table class="mx">
+        <thead><tr><th scope="col">코멘트 대상</th><th scope="col">MS SQL Server</th><th scope="col">MariaDB, MySQL</th><th scope="col">PostgreSQL</th><th scope="col">Oracle</th></tr></thead>
+        <tbody id="mx"></tbody>
+      </table>
+    </div>
+    <p class="note">정의서 내보내기, 작성률, 저장 이력, 비교, 변경분 스크립트, CSV와 Excel 주고받기, ERD는 다섯 DBMS에서 모두 됩니다. 저장 단위와 길이 한도는 <a href="https://github.com/almyeonseo/SchemaForgeApp#dbms별-지원-범위">README의 지원 범위</a>에 있습니다.</p>
+  </div>
+</section>
+
+<section class="band" id="qa">
+  <div class="in qa">
+    <h2>쓰기 전에<br>확인하세요.</h2>
+    <div>
+      <details open><summary>운영 DB에 바로 써도 되나요?</summary><p>저장하면 실제 서버의 코멘트가 바뀝니다. 처음에는 개발용이나 테스트용 DB로 연습하세요. 같은 서버의 DB가 한 연결 아래 모두 보이므로, 저장하기 전에 운영 DB를 고르지 않았는지 확인해 주세요.</p></details>
+      <details><summary>DB 정보가 밖으로 나가나요?</summary><p>자체 서버가 없고 사용 통계를 보내지 않습니다. 앱이 인터넷으로 보내는 요청은 GitHub에서 최신 버전을 확인하는 것 하나입니다. 연결 비밀번호는 암호화해 PC에 저장하지만 OS 보안 저장소(Keychain 등)와는 연동하지 않습니다.</p></details>
+      <details><summary>무료인가요?</summary><p>네, 무료로 내려받아 쓰실 수 있습니다.</p></details>
+      <details><summary>Excel이 있어야 하나요?</summary><p>아니요. Excel이 없는 PC에서도 Excel 정의서를 만듭니다.</p></details>
+      <details><summary>운영체제마다 똑같이 동작하나요?</summary><p>Windows와 macOS(Apple Silicon)는 실제 기기에서 확인합니다. Linux에는 실제 기기에서 확인하지 못한 화면이 남아 있고, Windows 설치 프로그램과 Intel Mac용 파일은 구조만 확인했습니다. 문제가 있으면 알려 주세요.</p></details>
+      <details><summary>지원하지 않는 것은 무엇인가요?</summary><p>테이블 구조를 바꾸는 DDL 관리, 편집 잠금, 여러 사람의 변경 이력, Oracle 패키지 안의 프로시저와 함수는 지원하지 않습니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band get" id="get">
+  <div class="in">
+    <img class="mark" src="images/logo-dark.svg" width="48" height="48" alt="">
+    <h2>첫 이름을 붙여 보세요.</h2>
+    <p class="text">무료이고, 실행에 필요한 .NET 런타임이 들어 있습니다. <span id="ver"></span></p>
+    <div class="files">
+      <a data-os="win" data-file="win-x64-setup.exe" href="https://github.com/almyeonseo/SchemaForgeApp/releases/latest"><b>Windows</b><span>x64</span><em>setup.exe</em></a>
+      <a data-os="mac" data-file="osx-arm64.dmg" href="https://github.com/almyeonseo/SchemaForgeApp/releases/latest"><b>macOS</b><span>Apple Silicon</span><em>dmg</em></a>
+      <a data-os="mac" data-file="osx-x64.dmg" href="https://github.com/almyeonseo/SchemaForgeApp/releases/latest"><b>macOS</b><span>Intel</span><em>dmg</em></a>
+      <a data-os="linux" data-file="x86_64.AppImage" href="https://github.com/almyeonseo/SchemaForgeApp/releases/latest"><b>Linux</b><span>x64</span><em>AppImage</em></a>
+    </div>
+    <div class="first">
+      <p><b>Windows</b><br>서명하지 않은 파일이라 SmartScreen이 경고할 수 있습니다. 추가 정보를 누른 뒤 실행을 누르세요.</p>
+      <p><b>macOS</b><br>처음 실행이 막히면 시스템 설정의 개인정보 보호 및 보안에서 "그래도 열기"를 누르세요.</p>
+      <p><b>Linux</b><br>AppImage에 실행 권한을 준 뒤(<code>chmod +x</code>) 실행하세요. <a href="https://github.com/almyeonseo/SchemaForgeApp#내려받기와-설치">zip과 자세한 설치 방법</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <a class="logo" href="#main"><img src="images/logo-dark.svg" width="48" height="48" alt="">SchemaForge</a>
+    <a href="docs/">사용 설명서</a>
+    <a href="https://github.com/almyeonseo/SchemaForgeApp/releases">릴리스</a>
+    <a href="https://github.com/almyeonseo/SchemaForgeApp/issues">문의와 버그 제보</a>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+/* 첫 화면: 마우스가 지나간 칸에 이름이 붙고, 가만히 두면 저절로 채워진다 */
+{
+  const names = 'CUST_NO 고객번호,ORD_STS_CD 주문상태코드,DLVR_YMD 배송일자,PAY_AMT 결제금액,USE_YN 사용여부,REG_DTM 등록일시,PRD_NM 상품명,DEPT_CD 부서코드,EMP_NO 사원번호,TEL_NO 전화번호,ZIP_CD 우편번호,ADDR_DTL 상세주소,ORD_QTY 주문수량,UNIT_PRC 단가,DC_RT 할인율,VAT_AMT 부가세액,CNTR_NO 계약번호,CNTR_YMD 계약일자,BIZ_REG_NO 사업자번호,CEO_NM 대표자명,BANK_CD 은행코드,ACCT_NO 계좌번호,STCK_QTY 재고수량,WH_CD 창고코드,INB_YMD 입고일자,OUTB_YMD 출고일자,RTN_RSN 반품사유,CPN_ID 쿠폰아이디,PNT_BAL 포인트잔액,GRD_CD 등급코드,JOIN_YMD 가입일자,LAST_LGN 최종로그인,MDFR_ID 수정자아이디,RGTR_ID 등록자아이디,DEL_YN 삭제여부,SORT_SN 정렬순번,UP_CTG_CD 상위분류코드,CTG_NM 분류명,FILE_PATH 파일경로,ATCH_ID 첨부아이디,APRV_STS 승인상태,APRV_DTM 승인일시,BGNG_YMD 시작일자,END_YMD 종료일자,RMRK 비고,INVC_NO 송장번호,CRR_CD 택배사코드,RCVR_NM 수령인명'.split(',').map(s => s.split(' '));
+  const sheet = $('sheet'), merged = $('merged'), meter = $('meter');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cells = [], done = 0, lastW = 0;
+
+  const name = (c, fresh) => {
+    if (c.classList.contains('named')) return;
+    c.classList.add('named');
+    if (fresh) { c.classList.add('fresh'); setTimeout(() => c.classList.remove('fresh'), 1400); }
+    done++;
+    const p = Math.round(done / cells.length * 100);
+    $('fill').style.width = p + '%';
+    $('pct').textContent = p + '%';
+  };
+
+  const build = () => {
+    if (innerWidth === lastW) return; // 모바일에서 주소창이 접힐 때 다시 그리지 않는다
+    lastW = innerWidth;
+    cells.forEach(c => c.remove());
+    cells = []; done = 0;
+    const cols = innerWidth < 600 ? 3 : Math.max(4, Math.round(innerWidth / 172));
+    const wide = cols >= 6;
+    const span = wide ? Math.min(cols - 2, Math.ceil(860 / (innerWidth / cols))) : cols;
+    sheet.style.setProperty('--cols', cols);
+    merged.style.gridColumn = wide ? `2 / span ${span}` : '1 / -1';
+    merged.style.gridRow = 'auto';
+    const need = Math.ceil($('pitch').offsetHeight / 46);
+    const rows = Math.max(need + (wide ? 4 : 6), Math.floor((innerHeight - 60 - 46) / 46));
+    const head = Math.floor((rows - need) / 2);
+    merged.style.gridRow = `${head + 1} / span ${need}`;
+    const total = cols * rows - span * need;
+    for (let i = 0; i < total; i++) {
+      const [r, k] = names[(i * 29 + 7) % names.length];
+      const c = el('div', 'cell');
+      c.setAttribute('aria-hidden', 'true');
+      c.append(el('span', 'r', r), el('span', 'k', k));
+      cells.push(c);
+    }
+    meter.before(...cells);
+    meter.hidden = false;
+    cells.forEach(c => { if (still) name(c); });
+  };
+  build();
+  addEventListener('resize', build);
+  document.fonts?.ready.then(() => { lastW = 0; build(); }); // 글꼴이 바뀌면 병합 칸 높이가 달라진다
+
+  if (!still) {
+    sheet.addEventListener('pointermove', e => {
+      cells.forEach(c => {
+        const b = c.getBoundingClientRect();
+        if (Math.hypot(b.left + b.width / 2 - e.clientX, b.top + b.height / 2 - e.clientY) < 105) name(c, true);
+      });
+    });
+    setInterval(() => {
+      const left = cells.filter(c => !c.classList.contains('named'));
+      if (left.length && scrollY < innerHeight) name(left[Math.floor(Math.random() * left.length)], true);
+    }, 170);
+  }
+}
+
+/* 체험 */
+{
+  const data = [
+    { c: 'Id', t: 'int', cs: 'int', n: '주문번호', d: '주문을 식별하는 일련번호' },
+    { c: 'UserId', t: 'int', cs: 'int', n: '사용자번호', d: '주문한 사용자의 식별자' },
+    { c: 'TotalAmount', t: 'decimal(18,2)', cs: 'decimal', n: '주문금액', d: '할인 적용 후 최종 결제 금액' },
+    { c: 'Status', t: 'nvarchar(20)', cs: 'string', n: '', d: '', hn: '주문상태', hd: '접수·결제·배송·완료' },
+    { c: 'OrderedAt', t: 'datetime2(0)', cs: 'DateTime', n: '', d: '', hn: '주문일시', hd: '주문이 접수된 시각' },
+    { c: 'Memo', t: 'nvarchar(500)', cs: 'string', n: '', d: '', hn: '메모', hd: '고객 요청 사항' },
+  ];
+  data.forEach(r => { r.n0 = r.n; r.d0 = r.d; });
+  data[3].n = data[3].hn; // 처음부터 고친 행 하나를 보여 준다
+  const changed = () => data.filter(r => r.n !== r.n0 || r.d !== r.d0);
+  const value = r => r.d ? `${r.n}§${r.d}` : r.n;
+  const q = s => s.replace(/'/g, "''");
+  const sql = {
+    ms: r => `EXEC sys.sp_addextendedproperty\n  @name = N'MS_Description',\n  @value = N'${q(value(r))}',\n  @level0type = N'SCHEMA', @level0name = N'dbo',\n  @level1type = N'TABLE',  @level1name = N'Orders',\n  @level2type = N'COLUMN', @level2name = N'${r.c}';`,
+    my: r => `ALTER TABLE \`Orders\`\n  MODIFY COLUMN \`${r.c}\` ${r.t.replace('nvarchar', 'varchar').replace('datetime2(0)', 'datetime')}\n  COMMENT '${q(value(r)).replace(/\\/g, '\\\\')}';`,
+    pg: r => `COMMENT ON COLUMN public."Orders"."${r.c}"\n  IS '${q(value(r))}';`,
+    or: r => `COMMENT ON COLUMN "Orders"."${r.c}"\n  IS '${q(value(r))}';`,
+  };
+
+  const draw = () => {
+    const ch = changed();
+    data.forEach(r => r.tr.classList.toggle('chg', ch.includes(r)));
+    $('cnt').textContent = `변경 항목 ${ch.length}개`;
+    $('cnt').classList.toggle('on', ch.length > 0);
+    $('save').disabled = !ch.length;
+    $('auto').disabled = data.every(r => r.n && r.d);
+    $('sql').textContent = ch.length ? ch.map(sql[$('dbms').value]).join('\n\n') : '-- 바뀐 값이 없습니다.\n-- 표에서 이름이나 설명을 고쳐 보세요.';
+    $('def').replaceChildren(...data.map((r, i) => {
+      const tr = el('tr');
+      tr.append(el('td', '', i + 1), el('td', '', r.c), el('td', r.n ? '' : 'no', r.n || '(없음)'), el('td', '', r.t), el('td', '', r.d));
+      return tr;
+    }));
+    $('cs').textContent = '/// <summary>주문</summary>\npublic class Orders\n{\n' + data.map(r =>
+      (r.n ? `    /// <summary>${[r.n, r.d].filter(Boolean).join(' - ')}</summary>` : '    // 한글명 없음') + `\n    public ${r.cs} ${r.c} { get; set; }`).join('\n\n') + '\n}';
+  };
+
+  data.forEach(r => {
+    const tr = r.tr = el('tr');
+    tr.append(el('td', '', r.c));
+    [['n', '이름'], ['d', '설명']].forEach(([k, label]) => {
+      const i = r['i' + k] = el('input');
+      i.value = r[k]; i.placeholder = label + ' 입력'; i.maxLength = k === 'n' ? 40 : 120;
+      i.setAttribute('aria-label', `${r.c} ${label}`);
+      i.oninput = () => {
+        if (k === 'n' && i.value.includes('§')) { i.value = i.value.replace(/§/g, ''); $('say').textContent = '이름에는 구분자 §를 넣을 수 없습니다.'; }
+        else $('say').textContent = '주황색 행이 아직 저장하지 않은 변경입니다.';
+        r[k] = i.value.trim(); draw();
+      };
+      const td = el('td'); td.append(i); tr.append(td);
+    });
+    $('rows').append(tr);
+  });
+  $('auto').onclick = () => {
+    data.forEach(r => { if (!r.n) r.in.value = r.n = r.hn || r.n0; if (!r.d) r.id.value = r.d = r.hd || r.d0; });
+    $('say').textContent = '빈칸을 예시 값으로 채웠습니다. 확인한 뒤 저장하세요.'; draw();
+  };
+  $('save').onclick = () => {
+    const n = changed().length;
+    data.forEach(r => { r.n0 = r.n; r.d0 = r.d; });
+    $('say').textContent = `바뀐 ${n}개 행만 저장했습니다.`; draw();
+  };
+  $('dbms').onchange = draw;
+  $('today').textContent = new Date().toLocaleDateString('sv-SE');
+  $('say').textContent = '주황색 행이 아직 저장하지 않은 변경입니다.';
+  draw();
+
+  const tabs = [0, 1, 2].map(i => $('t' + i));
+  const pick = i => tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; $('o' + j).hidden = i !== j; });
+  tabs.forEach((t, i) => {
+    t.onclick = () => pick(i);
+    t.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: 2 }[e.key]; if (d) { const j = (i + d) % 3; pick(j); tabs[j].focus(); } };
+  });
+}
+
+/* 지원 표: w 저장, r 읽기만, - 없음 (순서: SQL Server, MariaDB·MySQL, PostgreSQL, Oracle) */
+[['테이블, 컬럼', 'wwww'], ['뷰', 'wrww'], ['구체화 뷰', '--ww'], ['프로시저, 함수', 'wwwr'], ['파라미터', 'wrr-'], ['인덱스', 'wrwr'], ['트리거, 제약조건', 'w-w-'], ['테이블 타입(복합 타입)', 'w-w-']].forEach(([n, s]) => {
+  const tr = el('tr'), th = el('th', '', n); th.scope = 'row'; tr.append(th);
+  [...s].forEach(c => tr.append(el('td', c === 'w' ? 'w' : c === '-' ? 'x' : '', { w: '저장', r: '읽기만', '-': '없음' }[c])));
+  $('mx').append(tr);
+});
+
+/* 내려받기: 쓰는 OS를 표시하고 최신 릴리스의 파일 주소를 채운다. 조회에 실패하면 릴리스 페이지 링크가 남는다. */
+{
+  const ua = navigator.userAgent;
+  const os = /Android|iPhone|iPad/.test(ua) ? '' : /Windows/.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : /Linux/.test(ua) ? 'linux' : '';
+  if (os) document.querySelectorAll(`[data-os=${os}]`).forEach(a => a.classList.add('mine'));
+  fetch('https://api.github.com/repos/almyeonseo/SchemaForgeApp/releases/latest')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(rel => {
+      $('ver').textContent = `최신 버전은 ${rel.tag_name.replace(/^v/, '')}입니다.`;
+      document.querySelectorAll('[data-file]').forEach(a => {
+        const f = rel.assets.find(x => x.name.endsWith(a.dataset.file));
+        if (f) { a.href = f.browser_download_url; a.querySelector('em').textContent = `${f.name} (${Math.round(f.size / 1048576)}MB)`; }
+      });
+    }).catch(() => {});
+}
+</script>
+</body>
+</html>
