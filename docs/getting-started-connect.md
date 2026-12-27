@@ -33,10 +33,11 @@
 **연결 테스트**로 접속되는지 먼저 확인한 뒤 **저장**을 누른다. 필수 칸이 비어 있거나 코멘트 구분자를 쓸 수 없으면 **저장**이
 꺼지고 그 이유가 버튼 위에 적힌다.
 
-접속 계정에는 코멘트를 고칠 권한이 있어야 저장할 수 있다. MS SQL Server는 확장 속성을 추가·수정·삭제할 권한,
-MariaDB·MySQL은 `ALTER`(테이블·컬럼)·`ALTER ROUTINE`(프로시저·함수) 권한, PostgreSQL은 그 개체의 소유자, Oracle은 개체 소유자이거나
-`COMMENT ANY TABLE` 권한이다. 읽기 권한만 있으면
-보기와 정의서 내보내기까지만 된다.
+> [!IMPORTANT]
+> 접속 계정에는 코멘트를 고칠 권한이 있어야 저장할 수 있다. MS SQL Server는 확장 속성을 추가·수정·삭제할 권한,
+> MariaDB·MySQL은 `ALTER`(테이블·컬럼)·`ALTER ROUTINE`(프로시저·함수) 권한, PostgreSQL은 그 개체의 소유자, Oracle은 개체 소유자이거나
+> `COMMENT ANY TABLE` 권한이다. 읽기 권한만 있으면
+> 보기와 정의서 내보내기까지만 된다.
 
 비밀번호는 이 PC에 암호화해 저장한다. 보호 수준은 [6.6 데이터 저장 위치](troubleshooting-data.md#66-데이터-저장-위치)를 본다.
 
