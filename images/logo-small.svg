@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="SchemaForge">
+  <rect width="16" height="16" rx="3.5" fill="#17202B"/>
+  <path fill="#F7F4EF" d="M3 3h10v2H3zM3 6h6v2H3z"/>
+  <path fill="#DB4F22" fill-rule="evenodd" d="M2.6 11.5L5 9h8v5H5zM5.5 11h1.2v1H5.5z"/>
+</svg>
