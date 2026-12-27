@@ -1,9 +1,9 @@
 # SchemaForge 사용 설명서
 
 SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이름과 설명을 달고 정의서를 뽑고 SQL을 실행하는 방법을
-하려는 일 순서로 정리했다.
+하려는 일 순서로 정리했습니다.
 
-처음이면 [5분 만에 써 보기](#5분-만에-써-보기)를 따라 해 본 뒤 1장부터 읽는다. DBMS마다 무엇을 저장하고 무엇을 읽기만 하는지는 [DBMS별 지원 표](../README.md#dbms별-지원-범위)에 있다. 앱에서는 **도움말 > 사용 설명서**로 연다.
+처음이면 [5분 만에 써 보기](#5분-만에-써-보기)를 따라 해 본 뒤 1장부터 읽습니다. DBMS마다 무엇을 저장하고 무엇을 읽기만 하는지는 [DBMS별 지원 표](../README.md#dbms별-지원-범위)에 있습니다. 앱에서는 **도움말 > 사용 설명서**(`F1`, macOS `Shift+Cmd+/`)로 엽니다.
 
 | 장 | 절 | 내용 |
 |---|---|---|
@@ -16,7 +16,7 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 |  | [1.7 MySQL 연결](getting-started-mysql.md) | MySQL 연결 만들기와 MariaDB와 다른 점 |
 |  | [1.8 PostgreSQL 연결](getting-started-postgresql-oracle.md) | PostgreSQL 연결 만들기, 트리, 저장 |
 |  | [1.9 Oracle 연결](getting-started-oracle.md) | Oracle 연결 만들기, 트리, 저장 |
-| 2. 코멘트 달기 | [2.1 코멘트는 어디에 저장되나](comments.md) | 코멘트가 저장되는 자리와 `이름§설명` 형식, 구분자 바꾸기 |
+| 2. 코멘트 달기 | [2.1 코멘트는 어디에 저장되나요](comments.md) | 코멘트가 저장되는 자리와 `이름§설명` 형식, 구분자 바꾸기 |
 |  | [2.2 편집 화면 열기](comments-screen.md) | 분류 목록 문서, 개체 문서(인덱스·제약조건 탭), 툴바 |
 |  | [2.3 값 입력하기](comments-input.md) | 이름·설명 입력과 지킬 것 |
 |  | [2.4 채울 곳만 보기](comments-filter.md) | 미작성만·변경만 보기 |
@@ -32,6 +32,8 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 |  | [2.14 저장 이력](comments-history.md) | 저장 이력과 이전 값으로 되돌리기 |
 |  | [2.15 변경분을 SQL 스크립트로 내보내기](comments-script.md) | 고친 값을 DB에 쓰지 않고 SQL 스크립트로 내보내기 |
 |  | [2.16 테이블 관계 보기(ERD)](comments-erd.md) | 외래키로 이어진 테이블을 이름으로 보기 |
+|  | [2.17 관계 묶음 보기](comments-erd.md#217-관계-묶음-보기) | 외래키로 엮인 테이블을 묶음으로 훑기 |
+|  | [2.18 전체 ERD 보기](comments-erd.md#218-전체-erd-보기) | DB 전체를 한 장에 그리고 이미지로 저장하기 |
 | 3. 파일로 주고받기 | [3.1 내보내기](import-export.md) | 두 파일 기능의 차이, CSV·Excel 내보내기(보이는 행만 포함) |
 |  | [3.2 가져오기](import.md) | 엑셀에서 고친 파일을 그리드에 채우고 확인한 뒤 저장하기 |
 |  | [3.3 정의서 내보내기](definition-export.md) | 개체를 골라 표제부를 갖춘 제출용 엑셀 정의서 만들기 |
@@ -44,7 +46,7 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 |  | [4.7 결과 저장](sql-editor-save.md) | 결과를 엑셀·CSV로 저장 |
 |  | [4.8 편집 기능](sql-editor-editing.md) | 찾기·바꾸기, 세로 선택, 주석 처리, 책갈피, 코드 접기 등 |
 |  | [4.9 개체와 코멘트 연결](sql-editor-objects.md) | 이름 툴팁, 코멘트 문서 열기, 정의 열기, 실행문 만들기 |
-|  | [4.10 파일로 저장·지난 탭](sql-editor-files.md) | 쿼리 파일 열기·저장, 앱을 켤 때 지난 탭 다시 열기 |
+|  | [4.10 파일로 저장·지난 탭](sql-editor-files.md) | 쿼리 열기·저장, 앱을 켤 때 지난 탭 다시 열기 |
 |  | [4.11 MariaDB 연결](sql-editor-dbms.md) | MariaDB·MySQL 편집기의 조회 전용, 쓰기 허용, 문법 |
 |  | [4.12 PostgreSQL 연결](sql-editor-postgresql.md) | PostgreSQL 편집기의 조회 전용과 쓰기 허용 |
 |  | [4.13 Oracle 연결](sql-editor-oracle.md) | Oracle 편집기의 조회 전용, 쓰기 허용, PL/SQL 블록, 결과 칸 |
@@ -62,14 +64,14 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 
 ## 5분 만에 써 보기
 
-1. [최신 릴리스](https://github.com/almyeonseo/SchemaForge-releases/releases/latest)에서 OS에 맞는 파일을 받아 설치한다.
-2. 앱을 켜고 시작 페이지의 **새 DB 연결**을 눌러 서버를 등록한다.
-3. 왼쪽 DB 탐색기에서 연결, 그 아래 DB, `테이블` 폴더를 차례로 더블클릭해 펼친다.
-4. 테이블 하나를 더블클릭하고 컬럼의 `이름` 칸을 두 번 클릭해 입력한다.
-5. Windows `Ctrl+S` / macOS `Cmd+S`로 저장한다. 바꾼 값은 아래 출력 창에 이전 값→새 값으로 남는다.
+1. [최신 릴리스](https://github.com/almyeonseo/SchemaForgeApp/releases/latest)에서 OS에 맞는 파일을 받아 설치합니다.
+2. 앱을 켜고 시작 페이지의 **새 DB 연결**을 눌러 서버를 등록합니다.
+3. 왼쪽 DB 탐색기에서 연결, 그 아래 DB, `테이블` 폴더를 차례로 더블클릭해 펼칩니다.
+4. 테이블 하나를 더블클릭하고 컬럼의 `이름` 칸을 두 번 클릭해 입력합니다.
+5. Windows `Ctrl+S` / macOS `Cmd+S`로 저장합니다. 바꾼 값은 아래 출력 창에 이전 값→새 값으로 남습니다.
 
 > [!IMPORTANT]
-> 저장하면 바로 그 DB의 `MS_Description` 확장 속성(MariaDB·MySQL은 개체의 `COMMENT`, PostgreSQL·Oracle은 `COMMENT ON`)이 바뀐다. 처음에는 개발·테스트용 DB로
-> 연습하는 것이 좋다.
+> 저장하면 바로 그 DB의 `MS_Description` 확장 속성(MariaDB·MySQL은 개체의 `COMMENT`, PostgreSQL·Oracle은 `COMMENT ON`)이 바뀝니다. 처음에는 개발·테스트용 DB로
+> 연습하는 것이 좋습니다.
 
-이 설명서는 0.15.1 기준이다. 화면이 설명과 다르면 [Issues](https://github.com/almyeonseo/SchemaForge-releases/issues)에 알려 주면 고친다.
+이 설명서는 0.16.0 기준입니다. 화면이 설명과 다르면 [Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 알려 주면 고칩니다.
