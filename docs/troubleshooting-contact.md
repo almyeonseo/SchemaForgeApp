@@ -14,7 +14,7 @@
 
 ## 6.9 문의·버그 제보
 
-[Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 남깁니다. 다음 내용을 함께 적으면 원인을 찾기 쉽습니다.
+문의와 버그 제보는 [Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 남겨 주세요. 다음 내용을 함께 적으면 원인을 찾기 쉽습니다.
 
 - 앱 버전 (**도움말 > SchemaForge 정보**)과 OS
 - 한 일과 기대한 결과, 실제로 일어난 일
