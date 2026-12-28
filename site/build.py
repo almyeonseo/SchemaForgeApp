@@ -181,7 +181,7 @@ def split(f):
     head, no, name, body = re.fullmatch(r"# [^\n]*\n(.*?)\n## (\S+) ([^\n]*)\n(.*)", read(f"docs/{f}.md"), re.S).groups()
     paras = [p.strip() for p in head.split("\n\n")]
     paras = [p for p in paras if p and not p.startswith(("[목차]", "- ["))]
-    note = [re.sub(r"^이 장은 SchemaForge [\d.]+ 기준이다\. ?", "", p) for p in paras if p.startswith("이 장")]
+    note = [re.sub(r"^이 장은 SchemaForge [\d.]+ 기준입니다\. ?", "", p) for p in paras if p.startswith("이 장")]
     return no, name, "\n\n".join(p for p in paras if not p.startswith("이 장")) + "\n\n" + body, [n for n in note if n]
 
 def section(k):
