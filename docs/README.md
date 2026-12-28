@@ -1,7 +1,7 @@
 # SchemaForge 사용 설명서
 
-SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이름과 설명을 달고 정의서를 뽑고 SQL을 실행하는 방법을
-하려는 일 순서로 정리했습니다.
+SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이름과 설명을 달고, 정의서를 만들고, SQL을 실행하는 방법을
+작업 순서대로 정리했습니다.
 
 처음이면 [5분 만에 써 보기](#5분-만에-써-보기)를 따라 해 본 뒤 1장부터 읽습니다. DBMS마다 무엇을 저장하고 무엇을 읽기만 하는지는 [DBMS별 지원 표](../README.md#dbms별-지원-범위)에 있습니다. 앱에서는 **도움말 > 사용 설명서**(`F1`, macOS `Shift+Cmd+/`)로 엽니다.
 
@@ -74,4 +74,4 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 > 저장하면 바로 그 DB의 `MS_Description` 확장 속성(MariaDB·MySQL은 개체의 `COMMENT`, PostgreSQL·Oracle은 `COMMENT ON`)이 바뀝니다. 처음에는 개발·테스트용 DB로
 > 연습하는 것이 좋습니다.
 
-이 설명서는 0.16.0 기준입니다. 화면이 설명과 다르면 [Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 알려 주면 고칩니다.
+이 설명서는 0.16.0 기준입니다. 화면이 설명과 다르면 [Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 알려 주세요.
