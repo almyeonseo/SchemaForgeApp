@@ -376,7 +376,7 @@ applyTheme();
     <h2>만든 이유</h2>
     <div>
       <p class="text">테이블과 컬럼의 이름은 미뤄 두었다가 정의서를 내거나 인수인계를 할 때 몰아서 채우는 경우가 많습니다. 빈 곳을 찾고, 같은 컬럼이 테이블마다 다르게 적혀 있으면 맞추고, 고친 값을 확인해서 DB에 넣어야 합니다.</p>
-      <p class="text">SchemaForge는 이 작업을 한 화면에서 끝낼 수 있도록 만들었습니다.</p>
+      <p class="text">이 작업을 앱 하나로 끝내려고 SchemaForge를 만들었습니다.</p>
     </div>
   </div>
   <figure class="in app"><div class="crop c-app" style="--x:0;--y:0;--w:1440;--h:820;--iw:1440;--ih:820"><img src="images/main-screen.png" width="1440" height="820" loading="lazy" alt="SchemaForge 메인 화면. 왼쪽 탐색기의 테이블 옆에 붙인 이름이 보이고, 오른쪽 표에서 컬럼마다 이름과 설명을 고칩니다. 고친 행은 주황색입니다."></div></figure>
@@ -446,7 +446,7 @@ applyTheme();
     <div class="views">
       <figure class="wide">
         <div class="crop c-cov" style="--x:285;--y:101;--w:995;--h:509;--iw:1280;--ih:760"><img src="images/coverage.png" width="1280" height="760" loading="lazy" alt="작성률 화면. 테이블 85%, 컬럼 73%처럼 종류마다 작성률이 나오고 아래에 채울 곳이 남은 테이블이 보입니다."></div>
-        <figcaption><h3>DB별 작성률</h3><p>DB마다 작성률을 보여 주고, 이름이 없는 개체와 이름이 서로 다른 컬럼을 모아 줍니다. 날짜별 추이도 기록하고, Excel 보고서로 저장할 수 있습니다.</p></figcaption>
+        <figcaption><h3>DB별 작성률</h3><p>DB마다 작성률을 보여 주고 이름이 없는 개체와 이름이 서로 다른 컬럼을 모아 줍니다. 날짜별 추이도 기록하며 Excel 보고서로 저장할 수 있습니다.</p></figcaption>
       </figure>
       <figure>
         <div class="crop c-col" style="--x:285;--y:221;--w:560;--h:290;--iw:1280;--ih:760"><img src="images/column-name-document.png" width="1280" height="760" loading="lazy" alt="UserId 컬럼의 이름이 테이블마다 사용자번호와 회원번호로 갈린 것을 한 화면에 모은 모습."></div>
@@ -466,7 +466,7 @@ applyTheme();
       <h2>저장과 되돌리기</h2>
       <dl>
         <div><dt>변경분만 저장</dt><dd>바뀐 행만 저장합니다. 파일에서 가져온 값도 표에서 확인하고 저장을 눌러야 DB에 들어갑니다.</dd></div>
-        <div><dt>저장 충돌 확인</dt><dd>값을 불러온 뒤 다른 사람이 먼저 저장했다면, 저장하기 직전에 알려 줍니다. 항목마다 남길 값을 고를 수 있습니다.</dd></div>
+        <div><dt>저장 충돌 확인</dt><dd>값을 불러온 뒤 다른 사람이 먼저 저장했다면 저장하기 직전에 알려 줍니다. 항목마다 남길 값을 고를 수 있습니다.</dd></div>
         <div><dt>저장 이력</dt><dd>이 PC에서 저장한 이전 값과 새 값을 1년 동안 남깁니다. 되돌리려면 이력에서 이전 값을 표에 넣고 다시 저장하세요.</dd></div>
         <div><dt>변경분 스크립트</dt><dd>저장 권한이 없으면 DB에 쓰지 않고 SQL 파일로 내보내 DBA에게 맡기면 됩니다.</dd></div>
       </dl>
@@ -481,7 +481,7 @@ applyTheme();
 <section class="band sect">
   <div class="in">
     <h2>이름이 저장되는 곳</h2>
-    <p class="text">이름과 설명을 묶어 DB의 코멘트로 저장합니다. 별도 서버가 없고, 쓰시던 다른 DB 도구에서도 같은 값이 보입니다.</p>
+    <p class="text">이름과 설명을 묶어 DB의 코멘트로 저장합니다. 별도 서버가 없고 쓰시던 다른 DB 도구에서도 같은 값이 보입니다.</p>
     <div class="anat">
       <span class="n">주문<small>이름</small></span><span class="s"><i>§</i><small>구분자</small></span><span>주문 내역을 담는 테이블<small>설명</small></span>
     </div>
@@ -498,11 +498,11 @@ applyTheme();
     <h2>그 밖의 기능</h2>
     <dl>
       <div><dt>Excel에서 붙여넣기</dt><dd>복사한 이름과 설명 열을 붙여 넣습니다. 빈 셀은 있던 값을 지우지 않습니다.</dd></div>
-      <div><dt>다른 DB, 파일과 비교</dt><dd>개발 DB나 내보낸 파일과 비교해, 값이 다르거나 비어 있는 항목만 모아 줍니다.</dd></div>
+      <div><dt>다른 DB, 파일과 비교</dt><dd>개발 DB나 내보낸 파일과 비교해 값이 다르거나 비어 있는 항목만 모아 줍니다.</dd></div>
       <div><dt>찾아 바꾸기</dt><dd>보이는 행의 이름과 설명을 한꺼번에 바꿉니다.</dd></div>
       <div><dt>SQL 편집기</dt><dd>조회 결과를 정렬하고 거른 뒤 Excel이나 CSV로 저장합니다.</dd></div>
       <div><dt>코드 복사</dt><dd>이름과 설명을 주석으로 단 C#, Java 클래스를 복사합니다.</dd></div>
-      <div><dt>DB 탐색기</dt><dd>같은 서버의 DB를 한 번에 펼치고 붙인 이름으로도 찾습니다.</dd></div>
+      <div><dt>DB 탐색기</dt><dd>같은 서버의 DB를 한 트리에서 보고 붙인 이름으로도 검색합니다.</dd></div>
     </dl>
   </div>
 </section>

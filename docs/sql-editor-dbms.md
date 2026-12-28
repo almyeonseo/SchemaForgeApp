@@ -24,7 +24,7 @@ MariaDB와 MySQL 연결에서도 같은 편집기를 씁니다. SQL Server 연�
 
 ### 기본은 조회만 합니다
 
-실행할 때마다 세션을 읽기 전용으로 걸고 SQL을 그대로 보냅니다. `INSERT`·`UPDATE`·`DELETE`, `CREATE`·`ALTER`·`DROP` 같은 쓰기는 서버가 거부하고
+실행할 때마다 세션을 읽기 전용으로 바꾸고 SQL을 그대로 보냅니다. `INSERT`·`UPDATE`·`DELETE`, `CREATE`·`ALTER`·`DROP` 같은 쓰기는 서버가 거부하고
 메시지 탭에 `조회 전용 연결이라 쓰기·DDL은 실행하지 않았습니다.`가 보입니다. 쓰기가 들어 있는 프로시저를 `CALL`해도 같습니다. 읽기만 하는 프로시저의 `CALL`은 실행됩니다. 실행 전 규모 확인은 없습니다([4.3](sql-editor-estimate.md#43-예상-규모-줄)).
 
 ### 쓰기 허용
