@@ -257,8 +257,9 @@ footer a { color: inherit; }
   /* 넓은 스크린샷은 글자가 읽히게 핵심 부분만 확대한다 */
   .c-app { --x: 384 !important; --y: 100 !important; --w: 480 !important; --h: 372 !important; }
   .c-cov { --w: 520 !important; --h: 330 !important; }
-  .c-con { --w: 510 !important; }
-  .c-his { --w: 470 !important; }
+  .c-con { --x: 380 !important; --y: 84 !important; --w: 508 !important; --h: 107 !important; }
+  .c-his { --x: 806 !important; --w: 380 !important; }
+  .form th:nth-child(4), #def td:nth-child(4) { display: none; }
   .anat { flex-direction: column; align-items: center; font-size: 1.7rem; }
   .anat small { margin-top: .3em; border: 0; padding: 0; }
 }
@@ -405,7 +406,7 @@ applyTheme();
         <div class="out" role="tabpanel" id="o2" aria-labelledby="t2" hidden><pre id="cs" tabindex="0" aria-label="C# 클래스"></pre></div>
       </div>
     </div>
-    <p class="note">앱의 동작을 줄여서 보여 드리는 체험판입니다. 입력한 값은 이 브라우저 밖으로 나가지 않습니다. 실제 스크립트에는 이전 값 주석과 트랜잭션 처리가 더 들어가고, 정의서와 코드의 세부 모양은 다를 수 있습니다.</p>
+    <p class="note">앱의 동작을 줄여서 보여 드리는 체험판입니다. 입력한 값은 이 브라우저 밖으로 나가지 않습니다. 실제 스크립트에는 이전 값 주석과 값이 있는지 확인하는 조건, 트랜잭션 처리가 더 들어가고, 정의서와 코드의 세부 모양은 다를 수 있습니다.</p>
   </div>
 </section>
 
@@ -497,7 +498,7 @@ applyTheme();
       <details><summary>DB 정보가 밖으로 나가나요?</summary><p>자체 서버가 없고 사용 통계를 보내지 않습니다. 앱이 인터넷으로 보내는 요청은 GitHub에서 최신 버전을 확인하는 것 하나입니다. 연결 비밀번호는 암호화해 PC에 저장하지만 OS 보안 저장소(Keychain 등)와는 연동하지 않습니다.</p></details>
       <details><summary>무료인가요?</summary><p>네, 무료로 내려받아 쓰실 수 있습니다.</p></details>
       <details><summary>Excel이 있어야 하나요?</summary><p>아니요. Excel이 없는 PC에서도 Excel 정의서를 만듭니다.</p></details>
-      <details><summary>운영체제마다 똑같이 동작하나요?</summary><p>Windows와 macOS(Apple Silicon)는 실제 기기에서 확인합니다. Linux에는 실제 기기에서 확인하지 못한 화면이 남아 있고, Windows 설치 프로그램과 Intel Mac용 파일은 구조만 확인했습니다. 문제가 있으면 알려 주세요.</p></details>
+      <details><summary>운영체제마다 똑같이 동작하나요?</summary><p>Windows와 macOS(Apple Silicon)는 실제 기기에서 확인합니다. Intel Mac용 파일은 Apple Silicon의 Rosetta에서만 실행해 봤고, Linux에는 실제 기기에서 확인하지 못한 화면이 남아 있습니다. 문제가 있으면 알려 주세요.</p></details>
       <details><summary>지원하지 않는 것은 무엇인가요?</summary><p>테이블 구조를 바꾸는 DDL 관리, 편집 잠금, 여러 사람의 변경 이력, Oracle 패키지 안의 프로시저와 함수는 지원하지 않습니다.</p></details>
     </div>
   </div>
@@ -602,12 +603,12 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 /* 체험 */
 {
   const data = [
-    { c: 'Id', t: 'int', cs: 'int', n: '주문번호', d: '주문을 식별하는 일련번호' },
-    { c: 'UserId', t: 'int', cs: 'int', n: '사용자번호', d: '주문한 사용자의 식별자' },
-    { c: 'TotalAmount', t: 'decimal(18,2)', cs: 'decimal', n: '주문금액', d: '할인 적용 후 최종 결제 금액' },
-    { c: 'Status', t: 'nvarchar(20)', cs: 'string', n: '', d: '', hn: '주문상태', hd: '접수·결제·배송·완료' },
-    { c: 'OrderedAt', t: 'datetime2(0)', cs: 'DateTime', n: '', d: '', hn: '주문일시', hd: '주문이 접수된 시각' },
-    { c: 'Memo', t: 'nvarchar(500)', cs: 'string', n: '', d: '', hn: '메모', hd: '고객 요청 사항' },
+    { c: 'Id', t: 'int', my: 'int NOT NULL AUTO_INCREMENT', cs: 'int', n: '주문번호', d: '주문을 식별하는 일련번호' },
+    { c: 'UserId', t: 'int', my: 'int NOT NULL', cs: 'int', n: '사용자번호', d: '주문한 사용자의 식별자' },
+    { c: 'TotalAmount', t: 'decimal(18,2)', my: 'decimal(18,2) NOT NULL', cs: 'decimal', n: '주문금액', d: '할인 적용 후 최종 결제 금액' },
+    { c: 'Status', t: 'nvarchar(20)', my: 'varchar(20) NOT NULL', cs: 'string', n: '', d: '', hn: '주문상태', hd: '접수·결제·배송·완료' },
+    { c: 'OrderedAt', t: 'datetime2(0)', my: 'datetime NOT NULL', cs: 'DateTime', n: '', d: '', hn: '주문일시', hd: '주문이 접수된 시각' },
+    { c: 'Memo', t: 'nvarchar(500)', my: 'varchar(500) NULL', cs: 'string', n: '', d: '', hn: '메모', hd: '고객 요청 사항' },
   ];
   data.forEach(r => { r.n0 = r.n; r.d0 = r.d; });
   data[3].n = data[3].hn; // 처음부터 고친 행 하나를 보여 준다
@@ -615,9 +616,13 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
   const value = r => r.d ? `${r.n}§${r.d}` : r.n;
   const q = s => s.replace(/'/g, "''");
   const sql = {
-    ms: r => `EXEC sys.sp_addextendedproperty\n  @name = N'MS_Description',\n  @value = N'${q(value(r))}',\n  @level0type = N'SCHEMA', @level0name = N'dbo',\n  @level1type = N'TABLE',  @level1name = N'Orders',\n  @level2type = N'COLUMN', @level2name = N'${r.c}';`,
-    my: r => `ALTER TABLE \`Orders\`\n  MODIFY COLUMN \`${r.c}\` ${r.t.replace('nvarchar', 'varchar').replace('datetime2(0)', 'datetime')}\n  COMMENT '${q(value(r)).replace(/\\/g, '\\\\')}';`,
-    pg: r => `COMMENT ON COLUMN public."Orders"."${r.c}"\n  IS '${q(value(r))}';`,
+    ms: r => {
+      const v = value(r), at = `\n  @level0type = N'SCHEMA', @level0name = N'dbo',\n  @level1type = N'TABLE',  @level1name = N'Orders',\n  @level2type = N'COLUMN', @level2name = N'${r.c}';`;
+      return `EXEC sys.sp_${!v ? 'drop' : r.n0 || r.d0 ? 'update' : 'add'}extendedproperty\n  @name = N'MS_Description',${v && `\n  @value = N'${q(v)}',`}${at}`;
+    },
+    /* MODIFY는 적지 않은 속성을 지우므로 컬럼 정의를 모두 적는다 */
+    my: r => `ALTER TABLE \`Orders\`\n  MODIFY COLUMN \`${r.c}\` ${r.my}${value(r) && `\n  COMMENT '${q(value(r)).replace(/\\/g, '\\\\')}'`};`,
+    pg: r => `COMMENT ON COLUMN public."Orders"."${r.c}"\n  IS ${value(r) ? `'${q(value(r))}'` : 'NULL'};`,
     or: r => `COMMENT ON COLUMN "Orders"."${r.c}"\n  IS '${q(value(r))}';`,
   };
 
