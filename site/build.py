@@ -200,7 +200,7 @@ def section(k):
 {"".join(f'<p class="side-note">{inline(n)}</p>' for n in note)}
 <nav class="pn" aria-label="이전과 다음">{link(k - 1, "prev", "이전")}{link(k + 1, "next", "다음")}</nav>
 <p class="fix"><span>SchemaForge {version} 기준</span><a href="{REPO}/blob/main/docs/{f}.md">GitHub에서 원문 보기</a><a href="{REPO}/issues">틀린 곳 알리기</a></p>"""
-    return shell(f, f"{name} — SchemaForge 설명서", plain(desc), main, onpage), body
+    return shell(f, f"{name} | SchemaForge 설명서", plain(desc), main, onpage), body
 
 def start():
     title, intro, guide = re.search(r"^# (.+?)\n\n(.+?)\n\n(.+?)\n\n\|", home_md, re.S).groups()
@@ -223,7 +223,7 @@ def missing():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>페이지를 찾을 수 없습니다 — SchemaForge</title>
+<title>페이지를 찾을 수 없습니다 | SchemaForge</title>
 <link rel="icon" type="image/svg+xml" href="{root}images/logo-small.svg">
 {colors}
 {fonts}

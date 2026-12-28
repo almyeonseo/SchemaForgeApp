@@ -1,4 +1,4 @@
-# 6. 문제 해결 — 오류 로그
+# 6. 문제 해결: 오류 로그
 
 [목차](README.md) · 이전: [6.6 데이터 저장 위치](troubleshooting-data.md) · 다음: [6.8 지원하지 않는 것](troubleshooting-unsupported.md)
 

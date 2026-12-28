@@ -1,4 +1,4 @@
-# 4. SQL 편집기 — 결과 저장
+# 4. SQL 편집기: 결과 저장
 
 [목차](README.md) · 이전: [4.6 정렬·거르기·열 정리](sql-editor-arrange.md) · 다음: [4.8 편집 기능](sql-editor-editing.md)
 

@@ -20,7 +20,7 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 |  | [2.2 편집 화면 열기](comments-screen.md) | 분류 목록 문서, 개체 문서(인덱스·제약조건 탭), 툴바 |
 |  | [2.3 값 입력하기](comments-input.md) | 이름·설명 입력과 지킬 것 |
 |  | [2.4 채울 곳만 보기](comments-filter.md) | 미작성만·변경만 보기 |
-|  | [2.5 저장하기](comments-save.md) | 저장, 저장 로그, 저장하지 않은 편집을 지키는 장치 |
+|  | [2.5 저장하기](comments-save.md) | 저장, 저장 로그, 저장하지 않은 편집 보호 |
 |  | [2.6 저장 충돌](comments-conflict.md) | 불러온 뒤 다른 사람이 저장했을 때 남길 값 고르기 |
 |  | [2.7 행 되돌리기](comments-revert.md) | 고친 행과 머리글을 불러온 값으로 되돌리기 |
 |  | [2.8 Excel에서 붙여넣기](comments-fill.md) | Excel에서 복사한 이름·설명 열을 그리드에 붙여넣기 |
@@ -32,8 +32,8 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 |  | [2.14 저장 이력](comments-history.md) | 저장 이력과 이전 값으로 되돌리기 |
 |  | [2.15 변경분을 SQL 스크립트로 내보내기](comments-script.md) | 고친 값을 DB에 쓰지 않고 SQL 스크립트로 내보내기 |
 |  | [2.16 테이블 관계 보기(ERD)](comments-erd.md) | 외래키로 이어진 테이블을 이름으로 보기 |
-|  | [2.17 관계 묶음 보기](comments-erd.md#217-관계-묶음-보기) | 외래키로 엮인 테이블을 묶음으로 훑기 |
-|  | [2.18 전체 ERD 보기](comments-erd.md#218-전체-erd-보기) | DB 전체를 한 장에 그리고 이미지로 저장하기 |
+|  | [2.17 관계 묶음 보기](comments-erd.md#217-관계-묶음-보기) | 외래키로 엮인 테이블을 묶음으로 보기 |
+|  | [2.18 전체 ERD 보기](comments-erd.md#218-전체-erd-보기) | DB 전체를 그림 하나로 그려 이미지로 저장하기 |
 | 3. 파일로 주고받기 | [3.1 내보내기](import-export.md) | 두 파일 기능의 차이, CSV·Excel 내보내기(보이는 행만 포함) |
 |  | [3.2 가져오기](import.md) | Excel에서 고친 파일을 그리드에 채우고 확인한 뒤 저장하기 |
 |  | [3.3 정의서 내보내기](definition-export.md) | 개체를 골라 표제부를 갖춘 제출용 Excel 정의서 만들기 |

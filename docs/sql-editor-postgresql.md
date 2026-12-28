@@ -1,4 +1,4 @@
-# 4. SQL 편집기 — PostgreSQL 연결
+# 4. SQL 편집기: PostgreSQL 연결
 
 [목차](README.md) · 이전: [4.11 MariaDB·MySQL 연결](sql-editor-dbms.md) · 다음: [4.13 Oracle 연결](sql-editor-oracle.md)
 

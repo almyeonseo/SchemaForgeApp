@@ -1,4 +1,4 @@
-# 2. 코멘트 달기 — 행 되돌리기
+# 2. 코멘트 달기: 행 되돌리기
 
 [목차](README.md) · 이전: [2.6 저장 충돌](comments-conflict.md) · 다음: [2.8 Excel에서 붙여넣기](comments-fill.md)
 

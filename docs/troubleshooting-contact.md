@@ -1,4 +1,4 @@
-# 6. 문제 해결 — 문의·버그 제보
+# 6. 문제 해결: 문의·버그 제보
 
 [목차](README.md) · 이전: [6.8 지원하지 않는 것](troubleshooting-unsupported.md)
 

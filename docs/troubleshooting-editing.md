@@ -1,4 +1,4 @@
-# 6. 문제 해결 — 코멘트 입력과 저장
+# 6. 문제 해결: 코멘트 입력과 저장
 
 [목차](README.md) · 이전: [6.2 DB 탐색기](troubleshooting-explorer.md) · 다음: [6.4 SQL 편집기](troubleshooting-sql.md)
 

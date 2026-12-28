@@ -1,4 +1,4 @@
-# 4. SQL 편집기 — 결과 보기
+# 4. SQL 편집기: 결과 보기
 
 [목차](README.md) · 이전: [4.3 예상 규모 줄](sql-editor-estimate.md) · 다음: [4.5 결과 다루기](sql-editor-handling.md)
 

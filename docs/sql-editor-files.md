@@ -1,4 +1,4 @@
-# 4. SQL 편집기 — 파일로 저장·지난 탭
+# 4. SQL 편집기: 파일로 저장·지난 탭
 
 [목차](README.md) · 이전: [4.9 개체와 코멘트 연결](sql-editor-objects.md) · 다음: [4.11 MariaDB·MySQL 연결](sql-editor-dbms.md)
 

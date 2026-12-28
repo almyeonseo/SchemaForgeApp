@@ -1,4 +1,4 @@
-# 4. SQL 편집기 — Oracle 연결
+# 4. SQL 편집기: Oracle 연결
 
 [목차](README.md) · 이전: [4.12 PostgreSQL 연결](sql-editor-postgresql.md) · 다음: [5.1 설정](settings-shortcuts.md)
 
@@ -22,7 +22,7 @@
 
 Oracle 연결에서도 같은 편집기를 씁니다. 다른 점만 적습니다.
 
-![Oracle 편집기 — 조회 전용 탭에서 q'[…]' 문자열과 FETCH FIRST를 쓴 조회를 실행한 모습](../images/sql-editor-oracle.png)
+![Oracle 편집기: 조회 전용 탭에서 q'[…]' 문자열과 FETCH FIRST를 쓴 조회를 실행한 모습](../images/sql-editor-oracle.png)
 
 ### 기본은 조회만 합니다
 

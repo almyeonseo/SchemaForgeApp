@@ -1,4 +1,4 @@
-# 6. 문제 해결 — DB 탐색기
+# 6. 문제 해결: DB 탐색기
 
 [목차](README.md) · 이전: [6.1 설치와 연결](troubleshooting.md) · 다음: [6.3 코멘트 입력과 저장](troubleshooting-editing.md)
 

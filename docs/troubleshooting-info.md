@@ -1,4 +1,4 @@
-# 6. 문제 해결 — 업데이트
+# 6. 문제 해결: 업데이트
 
 [목차](README.md) · 이전: [6.4 SQL 편집기](troubleshooting-sql.md) · 다음: [6.6 데이터 저장 위치](troubleshooting-data.md)
 

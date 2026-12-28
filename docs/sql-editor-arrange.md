@@ -1,4 +1,4 @@
-# 4. SQL 편집기 — 정렬·거르기·열 정리
+# 4. SQL 편집기: 정렬·거르기·열 정리
 
 [목차](README.md) · 이전: [4.5 결과 다루기](sql-editor-handling.md) · 다음: [4.7 결과 저장](sql-editor-save.md)
 
