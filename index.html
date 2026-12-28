@@ -267,7 +267,8 @@ footer a { color: inherit; }
   .ed input { padding: 0 8px; font-size: 16px; } .ed td:first-child, .ed th { padding-inline: 8px; }
   .ed td:first-child { font-size: 11px; }
   .ed th:nth-child(1) { width: 29%; }
-  .bar { gap: 8px; padding-inline: 10px; } .bar .mini { padding: 0 10px; }
+  .bar { display: grid; grid-template-columns: 1fr auto auto; gap: 0 8px; padding-inline: 10px; line-height: 1.4; }
+  .bar .mini { grid-row: 1 / 3; padding: 0 10px; } .bar .cnt { grid-area: 2 / 1; }
   /* 넓은 스크린샷은 글자가 읽히게 핵심 부분만 확대한다 */
   .c-app { --x: 384 !important; --y: 100 !important; --w: 480 !important; --h: 372 !important; }
   .c-cov { --w: 520 !important; --h: 330 !important; }
@@ -377,7 +378,7 @@ applyTheme();
   <div class="in">
     <div class="lead2">
       <h2>한 번 붙이면<br>모두 바뀝니다.</h2>
-      <p class="text">왼쪽 표의 이름과 설명을 고쳐 보세요. 저장할 SQL과 정의서, 코드 주석이 함께 바뀝니다.</p>
+      <p class="text">표의 이름과 설명을 고쳐 보세요. 저장할 SQL과 정의서, 코드 주석이 함께 바뀝니다.</p>
     </div>
     <div class="lab">
       <div class="pane">
