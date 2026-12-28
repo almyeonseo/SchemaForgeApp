@@ -69,6 +69,8 @@ button, input, select { font: inherit; color: inherit; }
 .top nav a:hover { color: var(--ink); }
 .top .btn { min-height: 38px; padding: 0 18px; font-size: .95rem; }
 @media (max-width: 360px) { .top .in { gap: 12px; } .top .btn { padding: 0 12px; } }
+/* 로고 다음에서 줄을 바꿔 링크를 아래에 모은다. 설명서와 404에도 쓰여 여기에 둔다 */
+@media (max-width: 600px) { footer .logo { order: -2; } footer .in::before { content: ""; order: -1; flex-basis: 100%; } }
 
 .theme { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin-inline: -12px; border-radius: 4px; color: var(--soft); }
 .theme[hidden] { display: none; }
@@ -540,7 +542,7 @@ applyTheme();
   <div class="in">
     <img class="mark" src="images/logo-dark.svg" width="48" height="48" alt="">
     <h2>내려받기</h2>
-    <p class="text">PC에서 쓰는 앱입니다. 무료이고, 실행에 필요한 .NET 런타임이 들어 있습니다. <span id="ver"></span> <a href="releases/">바뀐 점 보기</a></p>
+    <p class="text">무료로 쓸 수 있는 PC용 앱입니다. .NET을 따로 설치하지 않아도 됩니다. <span id="ver"></span> <a href="releases/">바뀐 점 보기</a></p>
     <div class="files">
       <a data-os="win" data-file="win-x64-setup.exe" href="https://github.com/almyeonseo/SchemaForgeApp/releases/latest"><b>Windows</b><span>x64</span><em>setup.exe</em></a>
       <a data-os="mac" data-file="osx-arm64.dmg" href="https://github.com/almyeonseo/SchemaForgeApp/releases/latest"><b>macOS</b><span>Apple Silicon</span><em>dmg</em></a>
