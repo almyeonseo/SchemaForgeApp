@@ -101,7 +101,7 @@ button, input, select { font: inherit; color: inherit; }
 .meter .hint { margin-left: auto; }
 
 /* 만든 이유 */
-.why { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 96px); align-items: end; }
+.why { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
 .why .text + .text { margin-top: 16px; }
 
 .app { margin-top: clamp(56px, 7vw, 104px); }
@@ -370,9 +370,9 @@ applyTheme();
 
 <section class="band">
   <div class="in why">
-    <h2>정의서를 낼 때가 되면 빈칸을 몰아서 채우게 됩니다.</h2>
+    <h2>만든 이유</h2>
     <div>
-      <p class="text">빈 곳을 찾고, 같은 컬럼이 테이블마다 다르게 적혀 있으면 맞추고, 고친 값을 확인해서 DB에 넣어야 합니다. 인수인계를 앞두고도 마찬가지입니다.</p>
+      <p class="text">테이블과 컬럼의 이름은 미뤄 두었다가 정의서를 내거나 인수인계를 할 때 몰아서 채우는 경우가 많습니다. 빈 곳을 찾고, 같은 컬럼이 테이블마다 다르게 적혀 있으면 맞추고, 고친 값을 확인해서 DB에 넣어야 합니다.</p>
       <p class="text">SchemaForge는 이 작업을 한 화면에서 하려고 만들었습니다.</p>
     </div>
   </div>
@@ -439,7 +439,7 @@ applyTheme();
 
 <section class="band" id="views">
   <div class="in">
-    <h2>빈 곳을 찾고<br>이름을 맞춥니다.</h2>
+    <h2>주요 화면</h2>
     <div class="views">
       <figure class="wide">
         <div class="crop c-cov" style="--x:285;--y:101;--w:995;--h:509;--iw:1280;--ih:760"><img src="images/coverage.png" width="1280" height="760" loading="lazy" alt="작성률 화면. 테이블 85%, 컬럼 73%처럼 종류마다 작성률이 나오고 아래에 채울 곳이 남은 테이블이 보입니다."></div>
@@ -460,12 +460,12 @@ applyTheme();
 <section class="band safe" id="safe">
   <div class="in">
     <div>
-      <h2>저장하기 전에<br>확인합니다.</h2>
+      <h2>저장과 되돌리기</h2>
       <dl>
-        <div><dt>바뀐 행만 저장합니다</dt><dd>파일에서 가져온 값도 표에서 확인하고 저장을 눌러야 DB에 들어갑니다.</dd></div>
-        <div><dt>저장이 겹치면 알려 줍니다</dt><dd>내가 불러온 뒤 다른 사람이 저장했다면 항목마다 남길 값을 고를 수 있습니다.</dd></div>
-        <div><dt>되돌릴 수 있습니다</dt><dd>이 PC에서 저장한 이전 값과 새 값을 1년 동안 남깁니다. 저장 이력에서 이전 값을 표에 넣고 다시 저장하면 됩니다.</dd></div>
-        <div><dt>SQL 스크립트로 내보낼 수 있습니다</dt><dd>저장 권한이 없으면 DB에 쓰지 않고 SQL 파일로 내보내 DBA에게 맡기면 됩니다.</dd></div>
+        <div><dt>변경분만 저장</dt><dd>바뀐 행만 저장합니다. 파일에서 가져온 값도 표에서 확인하고 저장을 눌러야 DB에 들어갑니다.</dd></div>
+        <div><dt>저장 충돌 확인</dt><dd>내가 불러온 뒤 다른 사람이 저장했다면 저장 직전에 알려 줍니다. 항목마다 남길 값을 고를 수 있습니다.</dd></div>
+        <div><dt>저장 이력</dt><dd>이 PC에서 저장한 이전 값과 새 값을 1년 동안 남깁니다. 저장 이력에서 이전 값을 표에 넣고 다시 저장하면 됩니다.</dd></div>
+        <div><dt>변경분 스크립트</dt><dd>저장 권한이 없으면 DB에 쓰지 않고 SQL 파일로 내보내 DBA에게 맡기면 됩니다.</dd></div>
       </dl>
     </div>
     <div>
@@ -477,8 +477,8 @@ applyTheme();
 
 <section class="band sect">
   <div class="in">
-    <h2>이름은 DB에 저장됩니다.</h2>
-    <p class="text">DBMS가 제공하는 코멘트에 이름과 설명을 한 줄로 저장합니다. 별도 서버가 없고, 쓰시던 다른 DB 도구에서도 같은 값이 보입니다.</p>
+    <h2>이름이 저장되는 곳</h2>
+    <p class="text">이름과 설명을 묶어 DB의 코멘트로 저장합니다. 별도 서버가 없고, 쓰시던 다른 DB 도구에서도 같은 값이 보입니다.</p>
     <div class="anat">
       <span class="n">주문<small>이름</small></span><span class="s"><i>§</i><small>구분자</small></span><span>주문 내역을 담는 테이블<small>설명</small></span>
     </div>
@@ -506,7 +506,7 @@ applyTheme();
 
 <section class="band scope" id="scope">
   <div class="in">
-    <h2>다섯 DBMS를 지원합니다.</h2>
+    <h2>DBMS별 지원 범위</h2>
     <div class="roll" tabindex="0" role="region" aria-label="DBMS별 코멘트 지원 표">
       <table class="mx">
         <thead><tr><th scope="col">코멘트 대상</th><th scope="col">MS SQL Server</th><th scope="col">MariaDB, MySQL</th><th scope="col">PostgreSQL</th><th scope="col">Oracle</th></tr></thead>

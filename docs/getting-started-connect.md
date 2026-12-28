@@ -25,7 +25,7 @@
 |---|---|
 | 연결 프로필 이름 | 트리에 보일 이름. 예: `개발 SalesDB` (필수) |
 | DB 종류 | 창 왼쪽 목록에서 `Microsoft SQL Server`·`PostgreSQL`·`MySQL`·`MariaDB`·`Oracle` 가운데 하나를 고릅니다. 고르면 포트와 칸이 바뀝니다([1.6](getting-started-dbms.md#16-mariadb-연결)~[1.9](getting-started-oracle.md#19-oracle-연결)). 저장한 연결의 종류는 바꿀 수 없습니다 |
-| 서버 주소 · 포트 | 예: `dev-sql01`, `1433` (서버 주소 필수). 포트를 비우면 흐리게 보이는 기본 포트로 붙습니다 |
+| 서버 주소 · 포트 | 예: `dev-sql01`, `1433` (서버 주소 필수). 포트를 비우면 흐리게 보이는 기본 포트로 연결합니다 |
 | 기본 데이터베이스 | 주로 쓸 DB 이름. 트리에서 이 DB가 맨 위에 펼쳐진 채로 놓입니다. 비워 두면 `master`입니다. 같은 서버의 다른 DB도 이 연결 하나로 볼 수 있습니다([1.4](getting-started-explorer.md#14-db-탐색기-쓰기)) |
 | Windows 통합 인증 | 켜면 지금 로그인한 Windows 계정으로 접속합니다. 끄면 아래 두 칸이 나옵니다 |
 | 사용자 이름 · 비밀번호 | SQL Server 인증 계정 (통합 인증을 끈 경우 사용자 이름 필수) |

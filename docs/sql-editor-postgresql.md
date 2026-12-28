@@ -20,7 +20,7 @@
 
 ## 4.12 PostgreSQL 연결
 
-PostgreSQL 연결에서도 같은 편집기를 씁니다. 기본은 [4.11](sql-editor-dbms.md#411-mariadbmysql-연결)처럼 조회만 합니다. 다른 점만 적습니다.
+PostgreSQL 연결에서도 같은 편집기를 씁니다. 기본은 [4.11](sql-editor-dbms.md#411-mariadbmysql-연결)처럼 조회만 합니다. SQL Server 연결과 다른 점은 다음과 같습니다.
 
 - 조회 전용 탭에서 쓰기·DDL·`COMMENT`는 서버가 거부하고 `조회 전용 연결이라 쓰기·DDL·COMMENT는 실행하지 않았습니다.`가 보입니다.
 - 조회 전용 탭의 위 줄은 `조회 전용 — 쓰기·DDL·COMMENT는 서버가 막습니다.`이고, `쓰기 허용`을 켜면 `쓰기 허용 — 실패하면 DDL까지 모두 롤백합니다(SQL 안의 COMMIT 제외)`로 바뀝니다.

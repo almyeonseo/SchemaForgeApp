@@ -20,7 +20,7 @@
 
 ## 4.13 Oracle 연결
 
-Oracle 연결에서도 같은 편집기를 씁니다. 다른 점만 적습니다.
+Oracle 연결에서도 같은 편집기를 씁니다. SQL Server 연결과 다른 점은 다음과 같습니다.
 
 ![Oracle 편집기: 조회 전용 탭에서 q'[…]' 문자열과 FETCH FIRST를 쓴 조회를 실행한 모습](../images/sql-editor-oracle.png)
 
