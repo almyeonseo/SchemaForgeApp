@@ -14,7 +14,7 @@
 
 ## 1.6 MariaDB 연결
 
-MariaDB 12.0 이상에 연결합니다. 코멘트는 SQL Server와 같은 `이름§설명` 형식으로 개체의 `COMMENT`에 저장합니다.
+MariaDB 10.11과 12.0 이상에 연결합니다. 코멘트는 SQL Server와 같은 `이름§설명` 형식으로 개체의 `COMMENT`에 저장합니다.
 여기 적지 않은 것은 SQL Server 연결과 같습니다.
 
 ### 연결 만들기
