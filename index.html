@@ -237,7 +237,7 @@ button, input, select { font: inherit; color: inherit; }
 .files span { font-size: .95rem; }
 .files em { font: 400 .8rem/1.5 var(--mono); margin-top: 28px; overflow-wrap: anywhere; }
 .first { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 40px; margin-top: 32px; font-size: .95rem; }
-.first { color: #cbd4dc; } .first b { color: #fff; } .first a { color: #74b3f2; }
+.first { color: #cbd4dc; } .first b { color: #fff; } .get p a { color: #74b3f2; }
 
 footer { background: var(--tile); border-top: 1px solid #343d47; color: #a5b0bb; font-size: .95rem; }
 footer .in { padding-block: 40px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
@@ -320,6 +320,7 @@ applyTheme();
       <a href="#safe">저장</a>
       <a href="#scope">지원 범위</a>
       <a href="#qa">질문</a>
+      <a href="releases/">릴리스 노트</a>
       <a href="docs/">설명서</a>
     </nav>
     <label class="theme" title="테마" hidden>
@@ -539,7 +540,7 @@ applyTheme();
   <div class="in">
     <img class="mark" src="images/logo-dark.svg" width="48" height="48" alt="">
     <h2>내려받기</h2>
-    <p class="text">PC에서 쓰는 앱입니다. 무료이고, 실행에 필요한 .NET 런타임이 들어 있습니다. <span id="ver"></span></p>
+    <p class="text">PC에서 쓰는 앱입니다. 무료이고, 실행에 필요한 .NET 런타임이 들어 있습니다. <span id="ver"></span> <a href="releases/">바뀐 점 보기</a></p>
     <div class="files">
       <a data-os="win" data-file="win-x64-setup.exe" href="https://github.com/almyeonseo/SchemaForgeApp/releases/latest"><b>Windows</b><span>x64</span><em>setup.exe</em></a>
       <a data-os="mac" data-file="osx-arm64.dmg" href="https://github.com/almyeonseo/SchemaForgeApp/releases/latest"><b>macOS</b><span>Apple Silicon</span><em>dmg</em></a>
@@ -560,7 +561,7 @@ applyTheme();
   <div class="in">
     <a class="logo" href="#main"><img src="images/logo-dark.svg" width="48" height="48" alt="">SchemaForge</a>
     <a href="docs/">사용 설명서</a>
-    <a href="https://github.com/almyeonseo/SchemaForgeApp/releases">릴리스</a>
+    <a href="releases/">릴리스 노트</a>
     <a href="https://github.com/almyeonseo/SchemaForgeApp/issues">문의와 버그 제보</a>
   </div>
 </footer>

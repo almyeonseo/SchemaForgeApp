@@ -1,12 +1,15 @@
-"""소개 사이트와 설명서를 _site에 만든다: python site/build.py
+"""소개 사이트와 설명서, 릴리스 노트를 _site에 만든다: python site/build.py
 
 설명서 원문은 docs/*.md 그대로다. 목차와 절 설명은 docs/README.md의 표에서, 위 메뉴·색·테마는 index.html에서 가져온다.
+릴리스 노트는 GitHub 릴리스 글에서 가져온다. 읽지 못하면 실패해 지금 배포된 사이트가 남는다.
 깨진 링크, 목차에 없는 쪽, 없는 그림이 있으면 실패한다.
 """
 # shortcut: 설명서가 쓰는 마크다운만 읽는다. 각주·HTML·중첩 인용처럼 새 문법이 필요해지면 markdown-it-py로 바꾼다.
-import html, json, re, shutil, struct, sys
+import html, json, os, re, shutil, struct, sys
+from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import unquote, urlparse
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
@@ -110,7 +113,7 @@ index = read("index.html")
 def cut(pattern): return re.search(pattern, index, re.S)[0]
 css = re.search(r"<style>(.*?)</style>", index, re.S)[1]
 base_css = css[:css.index("/* 첫 화면: 화면 전체가")] + "\n".join(l for l in css.split("\n") if l.startswith("footer"))
-up = lambda s: s.replace('src="images/', 'src="../images/').replace('srcset="images/', 'srcset="../images/').replace('href="#main"', 'href="../index.html"').replace('href="#', 'href="../index.html#')
+up = lambda s: s.replace('src="images/', 'src="../images/').replace('srcset="images/', 'srcset="../images/').replace('href="#main"', 'href="../index.html"').replace('href="#', 'href="../index.html#').replace('href="releases/"', 'href="../releases/"')
 fonts = cut(r'<link rel="preconnect".*?display=swap">')
 dark = cut(r"<style data-dark.*?</script>")
 site = re.search(r'<link rel="canonical" href="([^"]+)">', index)[1]
@@ -251,6 +254,62 @@ h1 {{ font-size: clamp(2rem, 4.4vw, 3.5rem); margin: 12px 0 20px; }}
 </html>
 """
 
+def releases(pages):
+    """releases/index.html. 최근 다섯 버전의 바뀐 점을 보인다."""
+    token = os.environ.get("GITHUB_TOKEN")  # 배포 서버는 주소를 함께 써서 토큰 없이는 조회 한도에 걸릴 수 있다
+    ask = Request(REPO.replace("github.com", "api.github.com/repos") + "/releases?per_page=20", headers={"Authorization": f"Bearer {token}"} if token else {})
+    with urlopen(ask, timeout=20) as r: rels = json.load(r)
+    rels = [r for r in rels if not r["draft"] and not r["prerelease"]][:5]
+    ids = {n: set(re.findall(r'\bid="([^"]+)"', p)) for n, p in pages.items()}
+    def local(m):  # 설명서 링크는 사이트로 돌린다. 그사이 없어진 제목이면 쪽만, 없어진 쪽이면 원래 주소를 연다
+        page = m[1] + ".html"
+        if page not in pages: return m[0]
+        return f"../docs/{page}" + (m[2] if m[2] and unquote(m[2][1:]) in ids[page] else "")
+    used, items = {}, []
+    for k, rel in enumerate(rels):
+        body, ver = rel["body"].replace("\r\n", "\n"), rel["tag_name"].lstrip("v")
+        intro = body.split("\n\n")[0].split("앱이다. ", 1)[-1].split("앱입니다. ", 1)[-1]
+        md = re.search(r"^## 바뀐 점\n(.*?)(?=^## |\Z)", body, re.S | re.M)[1]
+        md = re.sub(r"https://github\.com/almyeonseo/SchemaForge(?:App|-releases)/blob/main/docs/([\w-]+)\.md(#[^)]*)?", local, md)
+        day = datetime.fromisoformat(rel["published_at"].rstrip("Z")) + timedelta(hours=9)
+        items.append(f"""<details{"" if k else " open"}><summary><h2 id="{ver}">{ver}</h2><time datetime="{day:%Y-%m-%d}">{day:%Y년} {day.month}월 {day.day}일</time><span>{inline(intro)}</span></summary>
+<div class="doc">{blocks(md.split(chr(10)), used)}
+<p><a href="{rel["html_url"]}">알려진 제약과 전체 글 보기(GitHub)</a></p></div></details>""")
+    title, desc = "릴리스 노트 | SchemaForge", "SchemaForge의 새 버전에서 바뀐 점을 버전마다 모았습니다."
+    head = up(cut(r'<header class="top">.*?</header>\n<script>.*?</script>')).replace('href="docs/"', 'href="../docs/"').replace('<a href="../releases/">', '<a href="../releases/" aria-current="true">')
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{site}releases/">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{site}releases/">
+{share}
+<link rel="icon" type="image/svg+xml" href="../images/logo-small.svg">
+{colors}
+{fonts}
+<style>{base_css}</style>
+<link rel="stylesheet" href="../docs/docs.css">
+{dark}
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+{head}
+<main id="main" class="news">
+<h1>릴리스 노트</h1>
+<p class="lead">버전마다 새로워진 점을 소개합니다. 새 버전은 <a href="../index.html#get">내려받기</a>에서 받으세요.</p>
+{"".join(items)}
+<p class="more"><a href="{REPO}/releases">이전 버전 모두 보기(GitHub)</a></p>
+</main>
+{up(cut(r"<footer>.*?</footer>")).replace('href="docs/"', 'href="../docs/"')}
+</body>
+</html>
+"""
+
 def entries(k, body):
     """검색 자료: 제목마다 하나씩."""
     _, no, name, f, desc = flat[k]
@@ -266,7 +325,7 @@ def check(pages):
     for n, p in pages.items():
         for h in re.findall(r'<a [^>]*href="([^"]+)"', p):
             t, _, a = h.partition("#")
-            if h.startswith("http"): continue
+            if h.startswith("http") or h == "../releases/": continue
             if t.startswith("../"):
                 if not (ROOT / t[3:]).exists() or a and f'id="{a}"' not in index: bad.append(f"{n}: {h}")
             elif (t or n) not in pages or a and unquote(a) not in ids[t or n]: bad.append(f"{n}: {h}")
@@ -279,15 +338,18 @@ def main():
         pages[flat[k][3] + ".html"] = page
         found += entries(k, body)
     if bad := check(pages): sys.exit("\n".join(bad))
+    news = releases(pages)
     shutil.rmtree(OUT, ignore_errors=True)
     (OUT / "docs").mkdir(parents=True)
+    (OUT / "releases").mkdir()
+    (OUT / "releases" / "index.html").write_text(news, encoding="utf-8", newline="\n")
     shutil.copy(ROOT / "index.html", OUT)
     shutil.copytree(ROOT / "images", OUT / "images")
     (OUT / "404.html").write_text(missing(), encoding="utf-8", newline="\n")
     for f in ("docs.css", "docs.js"): shutil.copy(ROOT / "site" / f, OUT / "docs")
     for n, p in pages.items(): (OUT / "docs" / n).write_text(p, encoding="utf-8", newline="\n")
     (OUT / "docs" / "search.json").write_text(json.dumps(found, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    urls = "".join(f"<url><loc>{u}</loc></url>\n" for u in [site, *map(url, pages)])
+    urls = "".join(f"<url><loc>{u}</loc></url>\n" for u in [site, site + "releases/", *map(url, pages)])
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8", newline="\n")
     print(f"_site에 설명서 {len(pages)}쪽, 검색 항목 {len(found)}개를 만들었다")
 

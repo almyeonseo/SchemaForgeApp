@@ -109,6 +109,23 @@ kbd { display: inline-block; font: 500 .8em/1.55 var(--sans); padding: 0 .5em; m
 .tail p + p, .tail .alert + p { margin-top: 20px; }
 .tail > p { color: var(--soft); font-size: .92rem; }
 
+/* 릴리스 노트 */
+.news { max-width: 904px; min-height: 70vh; margin: 0 auto; padding: 64px 24px 88px; }
+.news h1 { font-size: clamp(2.1rem, 4vw, 3rem); margin-bottom: 14px; }
+.news .lead { margin-bottom: 48px; }
+.news details { border-top: 1px solid var(--rule); }
+.news summary { position: relative; display: grid; grid-template: auto 1fr / 148px minmax(0, 1fr); gap: 2px 24px; padding: 24px 40px 24px 0; cursor: pointer; list-style: none; }
+.news summary::-webkit-details-marker { display: none; }
+.news summary::after { content: "+"; position: absolute; right: 4px; top: 18px; font: 400 1.5rem/1.6 var(--mono); color: var(--link); }
+.news [open] > summary::after { content: "−"; }
+.news summary h2 { font-size: 1.5rem; line-height: 1.4; }
+.news summary:hover h2 { color: var(--link); }
+.news time { grid-row: 2; color: var(--soft); font-size: .92rem; }
+.news summary span { grid-area: 1 / 2 / 3; padding-top: 4px; }
+.news .doc { max-width: none; padding: 0 0 32px 172px; }
+.news .doc h3:first-child { margin-top: 12px; }
+.news .more { border-top: 1px solid var(--rule); padding-top: 24px; }
+
 /* 검색, 그림 크게 보기 */
 dialog { color: var(--ink); background: var(--paper); border: 1px solid var(--edge); border-radius: 6px; padding: 0; }
 dialog::backdrop { background: rgb(10 14 19 / .6); }
@@ -145,10 +162,13 @@ dialog button:hover { color: var(--ink); }
   :checked ~ .toc { display: block; }
   .doc { padding: 32px 20px 56px; }
   .start { padding: 40px 20px 64px; }
+  .news { padding: 40px 20px 64px; }
 }
 @media (max-width: 720px) {
   .chapters section, .chapters ul { grid-template-columns: minmax(0, 1fr); }
   .chapters section { gap: 16px; padding: 28px 0; }
+  .news summary { display: block; } .news summary span { display: block; }
+  .news .doc { padding-left: 0; }
   .quick { padding: 24px 20px; }
   .doc h2 { margin-top: 44px; font-size: 1.35rem; }
   .pn { grid-template-columns: 1fr; } .pn .next { grid-column: 1; }
