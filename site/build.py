@@ -238,6 +238,7 @@ h1 {{ font-size: clamp(2rem, 4.4vw, 3.5rem); margin: 12px 0 20px; }}
 {dark}
 </head>
 <body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 {absolute(cut(r'<header class="top">.*?</header>\n<script>.*?</script>'))}
 <main id="main" class="band"><div class="in">
 <p class="text"><code>404</code></p>

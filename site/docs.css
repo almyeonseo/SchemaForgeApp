@@ -1,8 +1,6 @@
 /* 설명서. 색·글꼴·위 메뉴는 build.py가 index.html에서 가져온다. */
 html { scroll-padding-top: 84px; scroll-behavior: auto; }
 body { font-size: 16px; line-height: 1.75; }
-.skip { position: absolute; left: -999px; z-index: 20; background: var(--paper); padding: 10px 16px; }
-.skip:focus { left: 12px; top: 10px; }
 .top nav a[aria-current] { color: var(--ink); font-weight: 600; }
 .wrap { display: grid; grid-template-columns: 288px minmax(0, 1fr) 232px; }
 

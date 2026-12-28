@@ -58,6 +58,8 @@ button, input, select { font: inherit; color: inherit; }
 .btn.line:hover { background: var(--ink); color: var(--paper); }
 
 /* 머리 */
+.skip { position: absolute; left: -999px; z-index: 20; background: var(--paper); padding: 10px 16px; }
+.skip:focus { left: 12px; top: 10px; }
 .top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
 .top .in { max-width: none; height: 60px; display: flex; align-items: center; gap: 32px; padding-inline: clamp(16px, 2.5vw, 36px); }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
@@ -272,6 +274,8 @@ footer a { color: inherit; }
   /* 넓은 스크린샷은 글자가 읽히게 핵심 부분만 확대한다 */
   .c-app { --x: 384 !important; --y: 100 !important; --w: 480 !important; --h: 372 !important; }
   .c-cov { --w: 520 !important; --h: 330 !important; }
+  .c-col { --y: 262 !important; --w: 490 !important; --h: 214 !important; }
+  .c-erd { --x: 291 !important; --y: 146 !important; --w: 500 !important; --h: 300 !important; }
   .c-con { --x: 380 !important; --y: 84 !important; --w: 508 !important; --h: 107 !important; }
   .c-def { --y: 91 !important; --w: 530 !important; --h: 291 !important; }
   .c-his { --x: 806 !important; --w: 380 !important; }
@@ -305,6 +309,7 @@ applyTheme();
 </script>
 </head>
 <body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
 <header class="top">
   <div class="in">
@@ -371,7 +376,7 @@ applyTheme();
       <p class="text">SchemaForge는 이 일을 한 화면에서 끝내려고 만들었습니다.</p>
     </div>
   </div>
-  <figure class="in app"><div class="crop c-app" style="--x:0;--y:0;--w:1440;--h:820;--iw:1440;--ih:820"><img src="images/main-screen.png" width="1440" height="820" loading="lazy" alt="SchemaForge 메인 화면. 왼쪽 탐색기의 테이블 옆에 붙인 이름이 보이고, 오른쪽 표에서 컬럼마다 이름과 설명을 고칩니다. 고친 행은 노란색입니다."></div></figure>
+  <figure class="in app"><div class="crop c-app" style="--x:0;--y:0;--w:1440;--h:820;--iw:1440;--ih:820"><img src="images/main-screen.png" width="1440" height="820" loading="lazy" alt="SchemaForge 메인 화면. 왼쪽 탐색기의 테이블 옆에 붙인 이름이 보이고, 오른쪽 표에서 컬럼마다 이름과 설명을 고칩니다. 고친 행은 주황색입니다."></div></figure>
 </section>
 
 <section class="band try" id="try">
@@ -441,11 +446,11 @@ applyTheme();
         <figcaption><h3>얼마나 비었는지 숫자로 봅니다</h3><p>DB마다 작성률과 이름이 없는 개체, 이름이 갈린 컬럼을 모아 보여 줍니다. 날마다의 추이도 남고 Excel 보고서로 저장할 수 있습니다.</p></figcaption>
       </figure>
       <figure>
-        <div class="crop" style="--x:285;--y:221;--w:560;--h:290;--iw:1280;--ih:760"><img src="images/column-name-document.png" width="1280" height="760" loading="lazy" alt="UserId 컬럼의 이름이 테이블마다 사용자번호와 회원번호로 갈린 것을 한 화면에 모은 모습."></div>
+        <div class="crop c-col" style="--x:285;--y:221;--w:560;--h:290;--iw:1280;--ih:760"><img src="images/column-name-document.png" width="1280" height="760" loading="lazy" alt="UserId 컬럼의 이름이 테이블마다 사용자번호와 회원번호로 갈린 것을 한 화면에 모은 모습."></div>
         <figcaption><h3>같은 컬럼은 같은 이름으로</h3><p><code>UserId</code>가 어디서는 사용자번호, 어디서는 회원번호라면 한 화면에 모아 맞춥니다. 빈 컬럼에는 이미 쓰인 이름을 제안합니다.</p></figcaption>
       </figure>
       <figure>
-        <div class="crop" style="--x:285;--y:142;--w:680;--h:352;--iw:1280;--ih:760"><img src="images/erd.png" width="1280" height="760" loading="lazy" alt="주문 테이블이 상품과 사용자 테이블을 참조하는 관계를 등록한 이름으로 그린 ERD."></div>
+        <div class="crop c-erd" style="--x:285;--y:142;--w:680;--h:352;--iw:1280;--ih:760"><img src="images/erd.png" width="1280" height="760" loading="lazy" alt="주문 테이블이 상품과 사용자 테이블을 참조하는 관계를 등록한 이름으로 그린 ERD."></div>
         <figcaption><h3>붙인 이름으로 관계를 읽습니다</h3><p>테이블 하나와 외래키로 바로 이어진 테이블을 등록한 이름으로 그립니다. DB 전체도 한 장으로 볼 수 있어, 처음 보는 DB의 앞뒤 관계를 파악하기 좋습니다.</p></figcaption>
       </figure>
     </div>
@@ -459,7 +464,7 @@ applyTheme();
       <dl>
         <div><dt>바뀐 행만 저장합니다</dt><dd>파일에서 가져온 값도 표에서 확인하고 저장을 눌러야 DB에 들어갑니다.</dd></div>
         <div><dt>겹치면 먼저 묻습니다</dt><dd>내가 불러온 뒤 다른 사람이 저장했다면 항목마다 남길 값을 고르게 합니다.</dd></div>
-        <div><dt>되돌릴 수 있습니다</dt><dd>이 PC에서 저장한 이전 값과 새 값을 1년 동안 남깁니다.</dd></div>
+        <div><dt>되돌릴 수 있습니다</dt><dd>이 PC에서 저장한 이전 값과 새 값을 1년 동안 남깁니다. 저장 이력에서 이전 값을 표에 넣고 다시 저장하면 됩니다.</dd></div>
         <div><dt>권한이 없으면 스크립트로</dt><dd>DB에 쓰지 않고 SQL 파일로 내보내 DBA에게 맡길 수 있습니다.</dd></div>
       </dl>
     </div>
@@ -522,7 +527,7 @@ applyTheme();
     <div>
       <details open><summary>운영 DB에 바로 써도 되나요?</summary><p>저장하면 실제 서버의 코멘트가 바뀝니다. 처음에는 개발용이나 테스트용 DB로 연습하세요. 같은 서버의 DB가 한 연결 아래 모두 보이므로, 저장하기 전에 운영 DB를 고르지 않았는지 확인해 주세요.</p></details>
       <details><summary>DB 정보가 밖으로 나가나요?</summary><p>자체 서버가 없고 사용 통계를 보내지 않습니다. 앱이 인터넷으로 보내는 요청은 GitHub에서 최신 버전을 확인하는 것 하나입니다. 연결 비밀번호는 암호화해 PC에 저장하지만 OS 보안 저장소(Keychain 등)와는 연동하지 않습니다.</p></details>
-      <details><summary>무료인가요?</summary><p>네, 무료로 내려받아 쓰실 수 있습니다.</p></details>
+      <details><summary>무료인가요?</summary><p>네, 개인과 회사 모두 무료로 내려받아 쓰실 수 있습니다.</p></details>
       <details><summary>Excel이 있어야 하나요?</summary><p>아니요. Excel이 없는 PC에서도 Excel 정의서를 만듭니다.</p></details>
       <details><summary>운영체제마다 똑같이 동작하나요?</summary><p>Windows와 macOS(Apple Silicon)는 실제 기기에서 확인합니다. Intel Mac용 파일은 Apple Silicon의 Rosetta에서만 실행해 봤고, Linux에는 실제 기기에서 확인하지 못한 화면이 남아 있습니다. 문제가 있으면 알려 주세요.</p></details>
       <details><summary>지원하지 않는 것은 무엇인가요?</summary><p>테이블 구조를 바꾸는 DDL 관리, 편집 잠금, 여러 사람의 변경 이력, Oracle 패키지 안의 프로시저와 함수는 지원하지 않습니다.</p></details>
@@ -534,7 +539,7 @@ applyTheme();
   <div class="in">
     <img class="mark" src="images/logo-dark.svg" width="48" height="48" alt="">
     <h2>첫 이름을 붙여 보세요.</h2>
-    <p class="text">무료이고, 실행에 필요한 .NET 런타임이 들어 있습니다. <span id="ver"></span></p>
+    <p class="text">PC에서 쓰는 앱입니다. 무료이고, 실행에 필요한 .NET 런타임이 들어 있습니다. <span id="ver"></span></p>
     <div class="files">
       <a data-os="win" data-file="win-x64-setup.exe" href="https://github.com/almyeonseo/SchemaForgeApp/releases/latest"><b>Windows</b><span>x64</span><em>setup.exe</em></a>
       <a data-os="mac" data-file="osx-arm64.dmg" href="https://github.com/almyeonseo/SchemaForgeApp/releases/latest"><b>macOS</b><span>Apple Silicon</span><em>dmg</em></a>
@@ -666,7 +671,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
       return tr;
     }));
     $('cs').textContent = '/// <summary>주문</summary>\npublic class Orders\n{\n' + data.map(r =>
-      (r.n ? `    /// <summary>${[r.n, r.d].filter(Boolean).join(' - ')}</summary>` : '    // 한글명 없음') + `\n    public ${r.cs} ${r.c} { get; set; }`).join('\n\n') + '\n}';
+      (r.n ? `    /// <summary>${[r.n, r.d].filter(Boolean).join(' - ')}</summary>` : '    // 한글명 없음' + (r.d && `\n    /// <summary>${r.d}</summary>`)) + `\n    public ${r.cs} ${r.c} { get; set; }`).join('\n\n') + '\n}';
   };
 
   data.forEach(r => {
