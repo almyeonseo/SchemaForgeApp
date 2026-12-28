@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SchemaForge: 암호 같은 컬럼명에 업무의 이름을</title>
+<title>SchemaForge: 암호 같은 컬럼명에 업무 이름을 붙입니다</title>
 <meta name="description" content="데이터베이스의 테이블과 컬럼에 업무 이름과 설명을 붙이고 Excel 정의서로 내보내는 무료 데스크톱 앱. SQL Server, MariaDB, MySQL, PostgreSQL, Oracle을 지원합니다.">
-<meta property="og:title" content="SchemaForge: 암호 같은 컬럼명에 업무의 이름을">
+<meta property="og:title" content="SchemaForge: 암호 같은 컬럼명에 업무 이름을 붙입니다">
 <meta property="og:description" content="테이블과 컬럼에 업무 이름을 붙이고 Excel 정의서로 내보내는 무료 데스크톱 앱">
 <link rel="canonical" href="https://almyeonseo.github.io/SchemaForgeApp/">
 <meta property="og:url" content="https://almyeonseo.github.io/SchemaForgeApp/">
 <meta property="og:image" content="https://almyeonseo.github.io/SchemaForgeApp/images/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SchemaForge. 암호 같은 컬럼명에 업무의 이름을.">
+<meta property="og:image:alt" content="SchemaForge. 암호 같은 컬럼명에 업무 이름을 붙입니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SchemaForge">
 <meta property="og:locale" content="ko_KR">
@@ -89,7 +89,7 @@ button, input, select { font: inherit; color: inherit; }
 .cell.fresh .k { inset: 5px 8px 5px 5px; padding-left: 28px; color: #fff; background: radial-gradient(circle at 17px 50%, #fff 3px, var(--tag-small) 3.5px); clip-path: polygon(0 50%, 11px 0, 100% 0, 100% 100%, 11px 100%); }
 .merged { background: var(--paper); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; align-items: center; }
 .pitch { padding: clamp(28px, 4vw, 60px) clamp(20px, 4vw, 60px); }
-.pitch h1 { font-size: clamp(2.35rem, 5.4vw, 4.9rem); line-height: 1.14; }
+.pitch h1 { font-size: clamp(min(2.35rem, (100vw - 42px) / 10.8), 5.4vw, 4.9rem); line-height: 1.14; } /* 좁은 화면에서도 둘째 줄이 나뉘지 않는 크기 */
 .pitch h1 b { display: inline-block; font-weight: inherit; color: #fff; line-height: 1.1; margin: .08em .06em 0 -.06em; padding: .06em .22em .1em .82em; border-radius: .1em; background: radial-gradient(circle at .5em 50%, #fff .1em, var(--tag) .11em); clip-path: polygon(0 50%, .36em 0, 100% 0, 100% 100%, .36em 100%); }
 .pitch .text { margin: 24px 0 32px; font-size: 1.14rem; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -353,7 +353,7 @@ applyTheme();
 <section class="sheet" id="sheet" aria-label="소개">
   <div class="merged" id="merged">
     <div class="pitch" id="pitch">
-      <h1>암호 같은 컬럼명에<br><b>업무의 이름</b>을.</h1>
+      <h1>암호 같은 컬럼명에<br><b>업무 이름</b>을 붙입니다.</h1>
       <p class="text">SchemaForge는 테이블과 컬럼에 업무에서 부르는 이름과 설명을 붙이고 Excel 정의서로 내보내는 데스크톱 앱입니다.</p>
       <div class="acts">
         <a class="btn" id="cta" href="#get">무료로 내려받기</a>
