@@ -1,4 +1,4 @@
-# 2. 코멘트 달기 — 다른 DB·파일과 비교
+# 2. 코멘트 달기 — 다른 DB와 비교해 맞추기
 
 [목차](README.md) · 이전: [2.12 작성률 보기](comments-review.md) · 다음: [2.14 저장 이력](comments-history.md)
 

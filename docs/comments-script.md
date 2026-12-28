@@ -1,4 +1,4 @@
-# 2. 코멘트 달기 — 변경분 스크립트
+# 2. 코멘트 달기 — 변경분을 SQL 스크립트로 내보내기
 
 [목차](README.md) · 이전: [2.14 저장 이력](comments-history.md) · 다음: [2.16 테이블 관계 보기(ERD)](comments-erd.md)
 
