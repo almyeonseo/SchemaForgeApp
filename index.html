@@ -199,11 +199,13 @@ button, input, select { font: inherit; color: inherit; }
 /* 지원 범위 */
 .scope { background: var(--wash); border-block: 1px solid var(--rule); }
 .roll { overflow-x: auto; margin-top: 48px; background: var(--paper); border: 1px solid var(--edge); }
-.mx { width: 100%; min-width: 720px; border-collapse: collapse; }
+.mx { width: 100%; min-width: 860px; border-collapse: collapse; }
 .mx th, .mx td { padding: 12px 18px; text-align: left; border-top: 1px solid var(--rule); }
 .mx td, .mx thead th + th { border-left: 1px solid var(--rule); }
 .mx thead th { border-top: 0; font-weight: 600; }
-.mx tbody th { font-weight: 500; white-space: nowrap; }
+.mx thead th + th { width: 21%; }
+.mx tbody th, .mx tfoot th { font-weight: 500; white-space: nowrap; }
+.mx tfoot tr:first-child > * { border-top-color: var(--edge); }
 .mx .w { background: var(--pick); font-weight: 600; }
 .mx .x { color: var(--soft); }
 .note { margin-top: 18px; font-size: .95rem; color: var(--soft); max-width: 52em; }
@@ -420,10 +422,12 @@ applyTheme();
       </div>
     </div>
     <p class="note">앱의 동작을 줄여서 보여 드리는 체험판입니다. 입력한 값은 이 브라우저 밖으로 나가지 않습니다. 실제 스크립트에는 이전 값 주석과 값이 있는지 확인하는 조건, 트랜잭션 처리가 더 들어가고, 정의서와 코드의 세부 모양은 다를 수 있습니다.</p>
+    <!-- 체험의 정의서와 겹쳐 보여 숨겨 둔다. 다시 보이려면 이 주석만 푼다.
     <figure class="real">
       <figcaption><h3>앱이 만드는 정의서는 이렇게 나옵니다</h3><p>테이블마다 시트 하나씩, 맨 앞에는 목록 시트가 붙습니다. PK와 필수 여부, 기본값도 함께 적힙니다.</p></figcaption>
       <div class="crop c-def" style="--x:0;--y:0;--w:1383;--h:425;--iw:1383;--ih:425"><img src="images/definition-sheet.png" width="1383" height="425" loading="lazy" alt="주문 테이블 정의서 시트. 위에 단계·작업·버전·작성일·작성자, 가운데에 스키마와 테이블명·이름·설명, 아래에 컬럼 8개의 이름·PK·타입·NN·기본값·설명이 있다"></div>
     </figure>
+    -->
   </div>
 </section>
 
@@ -501,9 +505,13 @@ applyTheme();
       <table class="mx">
         <thead><tr><th scope="col">코멘트 대상</th><th scope="col">MS SQL Server</th><th scope="col">MariaDB, MySQL</th><th scope="col">PostgreSQL</th><th scope="col">Oracle</th></tr></thead>
         <tbody id="mx"></tbody>
+        <tfoot>
+          <tr><th scope="row">저장 단위</th><td>한 트랜잭션</td><td>테이블마다, 실패하면 멈춤</td><td>한 트랜잭션</td><td>한 건씩, 실패하면 멈춤</td></tr>
+          <tr><th scope="row">길이 한도</th><td>7,500바이트</td><td>테이블 2,048자<br>컬럼 1,024자<br>프로시저, 함수 21,845자</td><td>없음</td><td>4,000바이트</td></tr>
+        </tfoot>
       </table>
     </div>
-    <p class="note">정의서 내보내기, 작성률, 저장 이력, 비교, 변경분 스크립트, CSV와 Excel 주고받기, ERD는 다섯 DBMS에서 모두 됩니다. 저장 단위와 길이 한도는 <a href="https://github.com/almyeonseo/SchemaForgeApp#dbms별-지원-범위">README의 지원 범위</a>에 있습니다.</p>
+    <p class="note">정의서 내보내기, 작성률, 저장 이력, 비교, 변경분 스크립트, CSV와 Excel 주고받기, ERD는 다섯 DBMS에서 모두 됩니다. 길이 한도는 이름과 설명을 합친 값입니다.</p>
   </div>
 </section>
 
