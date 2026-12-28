@@ -169,7 +169,7 @@ def shell(cur, title, desc, main, onpage=""):
 {onpage}
 </div>
 {footer}
-<dialog id="search" aria-label="설명서 검색"><form method="dialog"><input id="q" type="search" placeholder="찾을 말을 입력하세요" aria-label="찾을 말" autocomplete="off"><button>닫기</button></form><div id="hits" aria-live="polite"></div></dialog>
+<dialog id="search" aria-label="설명서 검색"><form method="dialog"><input id="q" type="search" placeholder="검색어를 입력하세요" aria-label="검색어" autocomplete="off"><button>닫기</button></form><div id="hits" aria-live="polite"></div></dialog>
 <dialog id="zoom" aria-label="그림 크게 보기"><form method="dialog"><button>닫기</button></form><img alt=""></dialog>
 <script src="docs.js"></script>
 </body>
@@ -199,7 +199,7 @@ def section(k):
 {body}
 {"".join(f'<p class="side-note">{inline(n)}</p>' for n in note)}
 <nav class="pn" aria-label="이전과 다음">{link(k - 1, "prev", "이전")}{link(k + 1, "next", "다음")}</nav>
-<p class="fix"><span>SchemaForge {version} 기준</span><a href="{REPO}/blob/main/docs/{f}.md">GitHub에서 원문 보기</a><a href="{REPO}/issues">틀린 곳 알리기</a></p>"""
+<p class="fix"><span>SchemaForge {version} 기준</span><a href="{REPO}/blob/main/docs/{f}.md">GitHub에서 원문 보기</a><a href="{REPO}/issues">문서 오류 알리기</a></p>"""
     return shell(f, f"{name} | SchemaForge 설명서", plain(desc), main, onpage), body
 
 def start():

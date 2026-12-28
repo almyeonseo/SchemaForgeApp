@@ -73,7 +73,7 @@ function search() {
     if (!words.every(w => all.includes(w))) continue;
     hits.push({ url, page, head, text, score: words.filter(w => title.includes(w)).length * 2 + (head ? 0 : 1) });
   }
-  if (!hits.length) return say('찾는 말이 든 곳이 없습니다. 낱말을 줄여 보세요.');
+  if (!hits.length) return say('검색 결과가 없습니다. 검색어를 줄여 보세요.');
   hits.sort((a, b) => b.score - a.score);
   $('hits').replaceChildren(...hits.slice(0, 20).map(h => {
     const a = document.createElement('a'), b = document.createElement('b');
