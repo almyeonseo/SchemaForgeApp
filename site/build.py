@@ -113,6 +113,8 @@ base_css = css[:css.index("/* 첫 화면: 화면 전체가")] + "\n".join(l for 
 up = lambda s: s.replace('src="images/', 'src="../images/').replace('srcset="images/', 'srcset="../images/').replace('href="#main"', 'href="../index.html"').replace('href="#', 'href="../index.html#')
 fonts = cut(r'<link rel="preconnect".*?display=swap">')
 dark = cut(r"<style data-dark.*?</script>")
+site = re.search(r'<link rel="canonical" href="([^"]+)">', index)[1]
+share = cut(r'<meta property="og:image" .*?<meta name="twitter:card"[^>]*>')
 colors = cut(r'<meta name="theme-color".*?content="#ffffff">')
 header = up(cut(r'<header class="top">.*?</header>\n<script>.*?</script>')).replace('<a href="docs/">', '<a href="index.html" aria-current="true">')
 footer = up(cut(r"<footer>.*?</footer>")).replace('href="docs/"', 'href="index.html"')
@@ -127,7 +129,10 @@ def sidebar(cur):
             f'<li><a href="{f}.html"{" aria-current=page" if f == cur else ""}><i>{no}</i>{name}</a></li>' for no, name, f, _ in xs) + "</ul></details>")
     return "".join(o)
 
+def url(name): return site + "docs/" + ("" if name == "index.html" else name)
+
 def shell(cur, title, desc, main, onpage=""):
+    here = url(f"{cur}.html" if cur else "index.html")
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -135,6 +140,11 @@ def shell(cur, title, desc, main, onpage=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{here}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{here}">
+{share}
 <link rel="icon" type="image/svg+xml" href="../images/logo-small.svg">
 {colors}
 {fonts}
@@ -239,6 +249,8 @@ def main():
     for f in ("docs.css", "docs.js"): shutil.copy(ROOT / "site" / f, OUT / "docs")
     for n, p in pages.items(): (OUT / "docs" / n).write_text(p, encoding="utf-8", newline="\n")
     (OUT / "docs" / "search.json").write_text(json.dumps(found, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    urls = "".join(f"<url><loc>{u}</loc></url>\n" for u in [site, *map(url, pages)])
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8", newline="\n")
     print(f"_site에 설명서 {len(pages)}쪽, 검색 항목 {len(found)}개를 만들었다")
 
 if __name__ == "__main__": main()
