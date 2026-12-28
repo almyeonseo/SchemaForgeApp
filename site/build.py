@@ -6,7 +6,7 @@
 # shortcut: 설명서가 쓰는 마크다운만 읽는다. 각주·HTML·중첩 인용처럼 새 문법이 필요해지면 markdown-it-py로 바꾼다.
 import html, json, re, shutil, struct, sys
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
@@ -214,6 +214,42 @@ def start():
 <div class="chapters"><div class="guide">{para(guide)}</div>{chs}</div>
 <div class="tail">{para(tail)}</div>""")
 
+def missing():
+    """404.html. 어떤 깊이의 주소에서도 열리므로 링크를 사이트 맨 위부터 적는다."""
+    root = urlparse(site).path
+    absolute = lambda s: re.sub(r'\b(src|srcset|href)="(?!https?:)(?:#main(?="))?', rf'\1="{root}', s)
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페이지를 찾을 수 없습니다 — SchemaForge</title>
+<link rel="icon" type="image/svg+xml" href="{root}images/logo-small.svg">
+{colors}
+{fonts}
+<style>{base_css}
+body {{ min-height: 100vh; display: flex; flex-direction: column; }}
+main {{ flex: 1; display: grid; align-items: center; }}
+main .in {{ width: 100%; }}
+h1 {{ font-size: clamp(2rem, 4.4vw, 3.5rem); margin: 12px 0 20px; }}
+.acts {{ display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }}
+@media (max-width: 960px) {{ .top nav {{ display: none; }} .top .logo {{ margin-right: auto; }} }}
+</style>
+{dark}
+</head>
+<body>
+{absolute(cut(r'<header class="top">.*?</header>\n<script>.*?</script>'))}
+<main id="main" class="band"><div class="in">
+<p class="text"><code>404</code></p>
+<h1>찾는 페이지가 없습니다.</h1>
+<p class="text">주소가 바뀌었거나 잘못 적혔을 수 있습니다. 설명서를 찾고 있었다면 목차에서 다시 찾아보세요.</p>
+<div class="acts"><a class="btn" href="{root}docs/">설명서 목차 보기</a><a class="btn line" href="{root}">소개 화면으로</a></div>
+</div></main>
+{absolute(cut(r"<footer>.*?</footer>"))}
+</body>
+</html>
+"""
+
 def entries(k, body):
     """검색 자료: 제목마다 하나씩."""
     _, no, name, f, desc = flat[k]
@@ -246,6 +282,7 @@ def main():
     (OUT / "docs").mkdir(parents=True)
     shutil.copy(ROOT / "index.html", OUT)
     shutil.copytree(ROOT / "images", OUT / "images")
+    (OUT / "404.html").write_text(missing(), encoding="utf-8", newline="\n")
     for f in ("docs.css", "docs.js"): shutil.copy(ROOT / "site" / f, OUT / "docs")
     for n, p in pages.items(): (OUT / "docs" / n).write_text(p, encoding="utf-8", newline="\n")
     (OUT / "docs" / "search.json").write_text(json.dumps(found, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
