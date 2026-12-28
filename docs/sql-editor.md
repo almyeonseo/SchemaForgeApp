@@ -5,7 +5,7 @@
 고른 연결에 SQL을 실행하고 결과를 표로 봅니다. 데이터를 확인하거나 조금 고칠 때 씁니다.
 대량 변경이나 마이그레이션 스크립트에는 그 DBMS의 전용 도구를 씁니다.
 
-4.1~4.10은 MS SQL Server 연결 기준으로 적었습니다. MariaDB 연결에서 다른 곳에는 그 자리에 표시해 두었고, 조회 전용과 쓰기 허용은 [4.11](sql-editor-dbms.md#411-mariadb-연결)(MySQL도 같습니다),
+4.1~4.10은 MS SQL Server 연결 기준으로 적었습니다. MariaDB 연결에서 다른 곳에는 그 자리에 표시해 두었고, 조회 전용과 쓰기 허용은 [4.11](sql-editor-dbms.md#411-mariadbmysql-연결)(MySQL도 같습니다),
 [4.12](sql-editor-postgresql.md#412-postgresql-연결)(PostgreSQL), [4.13](sql-editor-oracle.md#413-oracle-연결)(Oracle)에 모았습니다.
 
 이 장의 단축키는 Windows·Linux 기준으로 적고 괄호에 macOS 키를 붙입니다. 전체 표는 [5.2 단축키](shortcuts.md#52-단축키)에 있습니다.
@@ -20,7 +20,7 @@
 - [4.8 편집 기능](sql-editor-editing.md#48-편집-기능)
 - [4.9 개체와 코멘트 연결](sql-editor-objects.md#49-개체와-코멘트-연결)
 - [4.10 파일로 저장·지난 탭](sql-editor-files.md#410-파일로-저장지난-탭)
-- [4.11 MariaDB 연결](sql-editor-dbms.md#411-mariadb-연결)
+- [4.11 MariaDB·MySQL 연결](sql-editor-dbms.md#411-mariadbmysql-연결)
 - [4.12 PostgreSQL 연결](sql-editor-postgresql.md#412-postgresql-연결)
 - [4.13 Oracle 연결](sql-editor-oracle.md#413-oracle-연결)
 
@@ -33,7 +33,7 @@
 |---|---|
 | **파일 > 새 쿼리** `Ctrl+N`(macOS `Cmd+N`), 툴바, 노드 오른쪽 클릭 `새 쿼리` | 빈 편집기를 엽니다. 같은 DB에도 여러 개를 동시에 열 수 있습니다 |
 | **파일 > 쿼리 열기...** `Ctrl+O`(macOS `Cmd+O`) | `.sql` 파일을 고른 연결에 붙여 엽니다. 이미 열린 파일이면 그 탭으로 갑니다 |
-| **파일 > 최근 쿼리 파일** | 최근에 열거나 저장한 파일 |
+| **파일 > 최근 쿼리 파일** | 최근에 열거나 저장한 파일. 맨 아래 `목록 지우기`는 이 목록만 비우고 파일은 지우지 않습니다 |
 | 테이블·뷰 오른쪽 클릭 > `상위 1000개 행 선택 ▸` | 조회문을 채운 새 탭을 엽니다. 아래 표 |
 | 테이블·뷰·프로시저·함수 오른쪽 클릭 > `정의 열기` | 개체 본문(테이블은 `CREATE TABLE` 스크립트)을 새 탭에 엽니다([4.9](sql-editor-objects.md#49-개체와-코멘트-연결)) |
 | 프로시저·함수 오른쪽 클릭 > `실행문 만들기` | 파라미터를 채운 실행문을 새 탭에 엽니다([4.9](sql-editor-objects.md#49-개체와-코멘트-연결)) |

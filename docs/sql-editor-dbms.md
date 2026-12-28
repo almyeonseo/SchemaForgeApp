@@ -1,4 +1,4 @@
-# 4. SQL 편집기 — MariaDB 연결
+# 4. SQL 편집기 — MariaDB·MySQL 연결
 
 [목차](README.md) · 이전: [4.10 파일로 저장·지난 탭](sql-editor-files.md) · 다음: [4.12 PostgreSQL 연결](sql-editor-postgresql.md)
 
@@ -14,13 +14,13 @@
 - [4.8 편집 기능](sql-editor-editing.md#48-편집-기능)
 - [4.9 개체와 코멘트 연결](sql-editor-objects.md#49-개체와-코멘트-연결)
 - [4.10 파일로 저장·지난 탭](sql-editor-files.md#410-파일로-저장지난-탭)
-- [4.11 MariaDB 연결](#411-mariadb-연결)
+- [4.11 MariaDB·MySQL 연결](#411-mariadbmysql-연결)
 - [4.12 PostgreSQL 연결](sql-editor-postgresql.md#412-postgresql-연결)
 - [4.13 Oracle 연결](sql-editor-oracle.md#413-oracle-연결)
 
-## 4.11 MariaDB 연결
+## 4.11 MariaDB·MySQL 연결
 
-MariaDB 연결에서도 같은 편집기를 씁니다. 다른 점만 적습니다.
+MariaDB 연결에서도 같은 편집기를 씁니다. 다른 점만 적습니다. MySQL 연결의 편집기도 아래와 같습니다.
 
 ### 기본은 조회만 합니다
 

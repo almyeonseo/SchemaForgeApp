@@ -1,6 +1,6 @@
 # 4. SQL 편집기 — PostgreSQL 연결
 
-[목차](README.md) · 이전: [4.11 MariaDB 연결](sql-editor-dbms.md) · 다음: [4.13 Oracle 연결](sql-editor-oracle.md)
+[목차](README.md) · 이전: [4.11 MariaDB·MySQL 연결](sql-editor-dbms.md) · 다음: [4.13 Oracle 연결](sql-editor-oracle.md)
 
 이 장의 단축키는 Windows·Linux 기준으로 적고 괄호에 macOS 키를 붙입니다. 전체 표는 [5.2 단축키](shortcuts.md#52-단축키)에 있습니다.
 
@@ -14,13 +14,13 @@
 - [4.8 편집 기능](sql-editor-editing.md#48-편집-기능)
 - [4.9 개체와 코멘트 연결](sql-editor-objects.md#49-개체와-코멘트-연결)
 - [4.10 파일로 저장·지난 탭](sql-editor-files.md#410-파일로-저장지난-탭)
-- [4.11 MariaDB 연결](sql-editor-dbms.md#411-mariadb-연결)
+- [4.11 MariaDB·MySQL 연결](sql-editor-dbms.md#411-mariadbmysql-연결)
 - [4.12 PostgreSQL 연결](#412-postgresql-연결)
 - [4.13 Oracle 연결](sql-editor-oracle.md#413-oracle-연결)
 
 ## 4.12 PostgreSQL 연결
 
-PostgreSQL 연결에서도 같은 편집기를 씁니다. 기본은 [4.11](sql-editor-dbms.md#411-mariadb-연결)처럼 조회만 합니다. 다른 점만 적습니다.
+PostgreSQL 연결에서도 같은 편집기를 씁니다. 기본은 [4.11](sql-editor-dbms.md#411-mariadbmysql-연결)처럼 조회만 합니다. 다른 점만 적습니다.
 
 - 조회 전용 탭에서 쓰기·DDL·`COMMENT`는 서버가 거부하고 `조회 전용 연결이라 쓰기·DDL·COMMENT는 실행하지 않았습니다.`가 보입니다.
 - 조회 전용 탭의 위 줄은 `조회 전용 — 쓰기·DDL·COMMENT는 서버가 막습니다.`이고, `쓰기 허용`을 켜면 `쓰기 허용 — 실패하면 DDL까지 모두 롤백합니다(SQL 안의 COMMIT 제외)`로 바뀝니다.
