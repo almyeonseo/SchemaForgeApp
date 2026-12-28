@@ -24,6 +24,8 @@
 | macOS (Intel) | `SchemaForge-<버전>-osx-x64.dmg` | 위와 같습니다 |
 | Linux (x64) | `SchemaForge-<버전>-x86_64.AppImage` | 실행 권한을 주고(`chmod +x`) 실행합니다 |
 
+서명·공증하지 않은 앱이라 처음 실행할 때 Windows SmartScreen이나 macOS가 경고할 수 있습니다. 여는 법은 [6.1](troubleshooting.md#61-설치와-연결)에 있습니다.
+
 설치 없이 쓰려면 같은 버전의 zip을 받습니다.
 
 - **Windows zip** — 압축을 풀고 `SchemaForge.UI.exe`를 실행합니다.

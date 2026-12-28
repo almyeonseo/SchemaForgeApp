@@ -10,7 +10,7 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 | 1. 시작하기 | [1.1 설치](getting-started.md) | 받는 파일과 처음 실행 |
 |  | [1.2 화면 구성](getting-started-screen.md) | 화면 영역, 메뉴마다 하는 일, 문서 하단의 연결 정보, 레이아웃 초기화 |
 |  | [1.3 DB 연결 만들기](getting-started-connect.md) | 연결 창 입력, 연결 고치기와 지우기 |
-|  | [1.4 DB 탐색기 쓰기](getting-started-explorer.md) | 트리 구조, 펼치기와 열기, 탐색기 툴바, 우클릭 메뉴 |
+|  | [1.4 DB 탐색기 쓰기](getting-started-explorer.md) | 트리 구조, 펼치기와 열기, 탐색기 툴바, 오른쪽 클릭 메뉴 |
 |  | [1.5 연결 정리와 검색](getting-started-search.md) | 연결 순서 바꾸기, SQL 편집기로 끌어 놓기, 개체·컬럼 검색 |
 |  | [1.6 MariaDB 연결](getting-started-dbms.md) | MariaDB 연결 만들기, 트리, 저장할 수 있는 것, 테이블마다 저장 |
 |  | [1.7 MySQL 연결](getting-started-mysql.md) | MySQL 연결 만들기와 MariaDB와 다른 점 |
@@ -35,15 +35,15 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 |  | [2.17 관계 묶음 보기](comments-erd.md#217-관계-묶음-보기) | 외래키로 엮인 테이블을 묶음으로 훑기 |
 |  | [2.18 전체 ERD 보기](comments-erd.md#218-전체-erd-보기) | DB 전체를 한 장에 그리고 이미지로 저장하기 |
 | 3. 파일로 주고받기 | [3.1 내보내기](import-export.md) | 두 파일 기능의 차이, CSV·Excel 내보내기(보이는 행만 포함) |
-|  | [3.2 가져오기](import.md) | 엑셀에서 고친 파일을 그리드에 채우고 확인한 뒤 저장하기 |
-|  | [3.3 정의서 내보내기](definition-export.md) | 개체를 골라 표제부를 갖춘 제출용 엑셀 정의서 만들기 |
+|  | [3.2 가져오기](import.md) | Excel에서 고친 파일을 그리드에 채우고 확인한 뒤 저장하기 |
+|  | [3.3 정의서 내보내기](definition-export.md) | 개체를 골라 표제부를 갖춘 제출용 Excel 정의서 만들기 |
 | 4. SQL 편집기 | [4.1 열기](sql-editor.md) | 편집기 여는 방법, `상위 1000개 행 선택`, 화면 구성 |
 |  | [4.2 실행하기](sql-editor-run.md) | 실행, 오류 표시, `GO` 일괄 처리 |
 |  | [4.3 예상 규모 줄](sql-editor-estimate.md) | 실행 전에 보는 예상 규모 줄과 `규모 확인` |
 |  | [4.4 결과 보기](sql-editor-results.md) | 결과 탭과 `메시지` 탭, 결과 탭 고정 |
 |  | [4.5 결과 다루기](sql-editor-handling.md) | 셀 고르기, 복사, 값 보기, 행 세로로 보기, 결과에서 찾기 |
 |  | [4.6 정렬·거르기·열 정리](sql-editor-arrange.md) | 정렬, 거르기, 열 숨기기·고정·폭 맞추기, 고른 셀 요약 |
-|  | [4.7 결과 저장](sql-editor-save.md) | 결과를 엑셀·CSV로 저장 |
+|  | [4.7 결과 저장](sql-editor-save.md) | 결과를 Excel·CSV로 저장 |
 |  | [4.8 편집 기능](sql-editor-editing.md) | 찾기·바꾸기, 세로 선택, 주석 처리, 책갈피, 코드 접기 등 |
 |  | [4.9 개체와 코멘트 연결](sql-editor-objects.md) | 이름 툴팁, 코멘트 문서 열기, 정의 열기, 실행문 만들기 |
 |  | [4.10 파일로 저장·지난 탭](sql-editor-files.md) | 쿼리 열기·저장, 앱을 켤 때 지난 탭 다시 열기 |
@@ -66,7 +66,7 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 
 1. [최신 릴리스](https://github.com/almyeonseo/SchemaForgeApp/releases/latest)에서 OS에 맞는 파일을 받아 설치합니다.
 2. 앱을 켜고 시작 페이지의 **새 DB 연결**을 눌러 서버를 등록합니다.
-3. 왼쪽 DB 탐색기에서 연결, 그 아래 DB, `테이블` 폴더를 차례로 더블클릭해 펼칩니다.
+3. 왼쪽 DB 탐색기에서 연결을 펼칩니다. 기본 DB는 처음부터 펼쳐져 있으니 그 아래 `테이블` 폴더를 더블클릭해 펼칩니다.
 4. 테이블 하나를 더블클릭하고 컬럼의 `이름` 칸을 두 번 클릭해 입력합니다.
 5. Windows `Ctrl+S` / macOS `Cmd+S`로 저장합니다. 바꾼 값은 아래 출력 창에 이전 값→새 값으로 남습니다.
 
