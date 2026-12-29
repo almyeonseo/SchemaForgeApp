@@ -213,6 +213,7 @@ button, input, select { font: inherit; color: inherit; }
 .mx .w { background: var(--pick); font-weight: 600; }
 .mx .x { color: var(--soft); }
 .note { margin-top: 18px; font-size: .95rem; color: var(--soft); max-width: 52em; }
+.swipe { display: none; }
 
 /* 질문 */
 .qa { display: grid; grid-template-columns: 4fr 8fr; gap: 32px clamp(32px, 6vw, 96px); }
@@ -282,6 +283,8 @@ footer a { color: inherit; }
   .c-def { --y: 91 !important; --w: 530 !important; --h: 291 !important; }
   .c-his { --x: 806 !important; --w: 380 !important; }
   .form th:nth-child(4), #def td:nth-child(4) { display: none; }
+  /* 지원 표가 첫 DBMS 칸에서 끝난 것처럼 보여, 오른쪽에 더 있다고 알린다 */
+  .swipe { display: block; margin-top: 32px; } .swipe + .roll { margin-top: 10px; }
   .anat { flex-direction: column; align-items: center; font-size: 1.7rem; }
   .anat small { margin-top: .3em; border: 0; padding: 0; }
 }
@@ -510,6 +513,7 @@ applyTheme();
 <section class="band scope" id="scope">
   <div class="in">
     <h2>DBMS별 지원 범위</h2>
+    <p class="note swipe">옆으로 밀면 다른 DBMS도 볼 수 있습니다.</p>
     <div class="roll" tabindex="0" role="region" aria-label="DBMS별 코멘트 지원 표">
       <table class="mx">
         <thead><tr><th scope="col">코멘트 대상</th><th scope="col">MS SQL Server</th><th scope="col">MariaDB, MySQL</th><th scope="col">PostgreSQL</th><th scope="col">Oracle</th></tr></thead>
