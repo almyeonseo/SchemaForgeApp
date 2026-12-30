@@ -8,7 +8,7 @@
 
 ![메인 화면](images/main-screen.png)
 
-> 이 저장소는 설치 파일 배포용입니다. 소스 코드는 공개하지 않습니다. 사용법은 [사용 설명서](docs/README.md)에 있고, [설명서 사이트](https://almyeonseo.github.io/SchemaForgeApp/docs/)에서도 볼 수 있습니다.
+> 이 저장소는 설치 파일 배포용입니다. 소스 코드는 공개하지 않습니다. 사용법은 [사용 설명서](docs/README.md)에 있고, [설명서 사이트](https://schemaforge.wde.kr/docs/)에서도 볼 수 있습니다.
 
 ## 차례
 
