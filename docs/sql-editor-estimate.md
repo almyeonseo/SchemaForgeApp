@@ -14,9 +14,9 @@
 - [4.8 편집 기능](sql-editor-editing.md#48-편집-기능)
 - [4.9 개체와 코멘트 연결](sql-editor-objects.md#49-개체와-코멘트-연결)
 - [4.10 파일로 저장·지난 탭](sql-editor-files.md#410-파일로-저장지난-탭)
-- [4.11 MariaDB·MySQL 연결](sql-editor-dbms.md#411-mariadbmysql-연결)
-- [4.12 PostgreSQL 연결](sql-editor-postgresql.md#412-postgresql-연결)
-- [4.13 Oracle 연결](sql-editor-oracle.md#413-oracle-연결)
+- [4.11 MariaDB·MySQL 편집기](sql-editor-dbms.md#411-mariadbmysql-편집기)
+- [4.12 PostgreSQL 편집기](sql-editor-postgresql.md#412-postgresql-편집기)
+- [4.13 Oracle 편집기](sql-editor-oracle.md#413-oracle-편집기)
 
 ## 4.3 예상 규모 줄
 
@@ -38,5 +38,5 @@
 - 실행 중에는 `규모 확인`이 꺼집니다.
 - 행 수가 많아도 실행을 막지 않습니다.
 - 규모 확인은 SQL Server 연결에만 있습니다. 다른 연결에서는 `규모 확인`이 꺼져 있고, 이 줄에 조회 전용인지 쓰기 허용인지가 보입니다. MariaDB·MySQL·Oracle 연결이면 `조회 전용 — 쓰기·DDL은 서버가 막습니다.`가 항상 보입니다.
-  `쓰기 허용`을 켜면 줄이 붉은 띠로 바뀌고 `쓰기 허용 — DDL·COMMIT이 있으면 그 앞까지 바로 반영됩니다`가 보입니다. PostgreSQL 연결의 문구는 [4.12](sql-editor-postgresql.md#412-postgresql-연결)에 있습니다.
+  `쓰기 허용`을 켜면 줄이 붉은 띠로 바뀌고 `쓰기 허용 — DDL·COMMIT이 있으면 그 앞까지 바로 반영됩니다`가 보입니다. PostgreSQL 연결의 문구는 [4.12](sql-editor-postgresql.md#412-postgresql-편집기)에 있습니다.
 - 계획 조사를 받지 않는 연결(DB 접근 게이트웨이 등)에서는 한 번 실패하면 조사를 멈췄다고 적습니다. 그 뒤로는 앱을 끌 때까지 다시 묻지 않습니다.

@@ -14,9 +14,9 @@
 - [4.8 편집 기능](sql-editor-editing.md#48-편집-기능)
 - [4.9 개체와 코멘트 연결](sql-editor-objects.md#49-개체와-코멘트-연결)
 - [4.10 파일로 저장·지난 탭](sql-editor-files.md#410-파일로-저장지난-탭)
-- [4.11 MariaDB·MySQL 연결](sql-editor-dbms.md#411-mariadbmysql-연결)
-- [4.12 PostgreSQL 연결](sql-editor-postgresql.md#412-postgresql-연결)
-- [4.13 Oracle 연결](sql-editor-oracle.md#413-oracle-연결)
+- [4.11 MariaDB·MySQL 편집기](sql-editor-dbms.md#411-mariadbmysql-편집기)
+- [4.12 PostgreSQL 편집기](sql-editor-postgresql.md#412-postgresql-편집기)
+- [4.13 Oracle 편집기](sql-editor-oracle.md#413-oracle-편집기)
 
 ## 4.4 결과 보기
 

@@ -5,8 +5,8 @@
 고른 연결에 SQL을 실행하고 결과를 표로 봅니다. 데이터를 확인하거나 조금 고칠 때 씁니다.
 대량 변경이나 마이그레이션 스크립트에는 그 DBMS의 전용 도구를 쓰세요.
 
-4.1~4.10은 MS SQL Server 연결 기준으로 적었습니다. MariaDB 연결에서 다른 곳에는 그 자리에 표시해 두었고, 조회 전용과 쓰기 허용은 [4.11](sql-editor-dbms.md#411-mariadbmysql-연결)(MySQL도 같습니다),
-[4.12](sql-editor-postgresql.md#412-postgresql-연결)(PostgreSQL), [4.13](sql-editor-oracle.md#413-oracle-연결)(Oracle)에 모았습니다.
+4.1~4.10은 MS SQL Server 연결 기준으로 적었습니다. MariaDB 연결에서 다른 곳에는 그 자리에 표시해 두었고, 조회 전용과 쓰기 허용은 [4.11](sql-editor-dbms.md#411-mariadbmysql-편집기)(MySQL도 같습니다),
+[4.12](sql-editor-postgresql.md#412-postgresql-편집기)(PostgreSQL), [4.13](sql-editor-oracle.md#413-oracle-편집기)(Oracle)에 모았습니다.
 
 이 장의 단축키는 Windows·Linux 기준으로 적고 괄호에 macOS 키를 붙입니다. 전체 표는 [5.2 단축키](shortcuts.md#52-단축키)에 있습니다.
 
@@ -20,9 +20,9 @@
 - [4.8 편집 기능](sql-editor-editing.md#48-편집-기능)
 - [4.9 개체와 코멘트 연결](sql-editor-objects.md#49-개체와-코멘트-연결)
 - [4.10 파일로 저장·지난 탭](sql-editor-files.md#410-파일로-저장지난-탭)
-- [4.11 MariaDB·MySQL 연결](sql-editor-dbms.md#411-mariadbmysql-연결)
-- [4.12 PostgreSQL 연결](sql-editor-postgresql.md#412-postgresql-연결)
-- [4.13 Oracle 연결](sql-editor-oracle.md#413-oracle-연결)
+- [4.11 MariaDB·MySQL 편집기](sql-editor-dbms.md#411-mariadbmysql-편집기)
+- [4.12 PostgreSQL 편집기](sql-editor-postgresql.md#412-postgresql-편집기)
+- [4.13 Oracle 편집기](sql-editor-oracle.md#413-oracle-편집기)
 
 ## 4.1 열기
 
@@ -56,7 +56,7 @@
 - 주석과 별칭의 이름은 DB에 저장된 값입니다. 코멘트 문서에서 고치고 아직 저장하지 않은 값은 들어가지 않습니다.
 - `이름 별칭`에서 이름이 없는 칸은 원래 이름 그대로이고, 한 테이블 안에서 이름이 겹치면 두 번째부터 `_2`, `_3`이 붙습니다.
 - 채운 탭은 변경 없음 상태로 열리므로 고치지 않고 닫으면 저장할지 묻지 않습니다.
-- **MariaDB·MySQL 연결**에서는 이름을 역따옴표로 감싸고(`` `DB`.`이름` ``) `TOP` 대신 문장 끝에 `LIMIT 1000`을 붙입니다. `WITH(NOLOCK)`은 붙지 않습니다. PostgreSQL과 Oracle의 조회문 모양은 [4.12](sql-editor-postgresql.md#412-postgresql-연결)와 [4.13](sql-editor-oracle.md#413-oracle-연결)에 있습니다.
+- **MariaDB·MySQL 연결**에서는 이름을 역따옴표로 감싸고(`` `DB`.`이름` ``) `TOP` 대신 문장 끝에 `LIMIT 1000`을 붙입니다. `WITH(NOLOCK)`은 붙지 않습니다. PostgreSQL과 Oracle의 조회문 모양은 [4.12](sql-editor-postgresql.md#412-postgresql-편집기)와 [4.13](sql-editor-oracle.md#413-oracle-편집기)에 있습니다.
 
 ### 개체를 끌어다 놓기
 

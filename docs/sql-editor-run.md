@@ -14,9 +14,9 @@
 - [4.8 편집 기능](sql-editor-editing.md#48-편집-기능)
 - [4.9 개체와 코멘트 연결](sql-editor-objects.md#49-개체와-코멘트-연결)
 - [4.10 파일로 저장·지난 탭](sql-editor-files.md#410-파일로-저장지난-탭)
-- [4.11 MariaDB·MySQL 연결](sql-editor-dbms.md#411-mariadbmysql-연결)
-- [4.12 PostgreSQL 연결](sql-editor-postgresql.md#412-postgresql-연결)
-- [4.13 Oracle 연결](sql-editor-oracle.md#413-oracle-연결)
+- [4.11 MariaDB·MySQL 편집기](sql-editor-dbms.md#411-mariadbmysql-편집기)
+- [4.12 PostgreSQL 편집기](sql-editor-postgresql.md#412-postgresql-편집기)
+- [4.13 Oracle 편집기](sql-editor-oracle.md#413-oracle-편집기)
 
 ## 4.2 실행하기
 
@@ -27,7 +27,7 @@
 | **중단** | `Ctrl+.`(macOS `Cmd+.`), 툴바 `중단`, **문서 > 실행 중단** | 실행을 멈추고 그때까지의 변경을 되돌립니다 |
 
 - 실행하면 그 SQL을 바로 서버에 보냅니다. 실행 전체를 트랜잭션 하나로 감싸, 끝까지 성공하면 커밋하고 중간에 실패하면 그때까지의 변경을 모두 되돌립니다.
-  SQL Server가 아닌 연결은 기본으로 조회만 합니다. `쓰기 허용`을 켠 탭에서만 이처럼 트랜잭션으로 실행하고, 되돌릴 수 있는 범위는 DBMS마다 다릅니다([4.11](sql-editor-dbms.md#411-mariadbmysql-연결)~[4.13](sql-editor-oracle.md#413-oracle-연결)).
+  SQL Server가 아닌 연결은 기본으로 조회만 합니다. `쓰기 허용`을 켠 탭에서만 이처럼 트랜잭션으로 실행하고, 되돌릴 수 있는 범위는 DBMS마다 다릅니다([4.11](sql-editor-dbms.md#411-mariadbmysql-편집기)~[4.13](sql-editor-oracle.md#413-oracle-편집기)).
 - 예상 규모는 항상 실행할 범위를 기준으로 계산합니다. 선택 영역이 있으면 예상 규모 줄 앞에 `선택 영역 ·`이 붙습니다.
 - 공백만 고르면 실행할 것이 없어 실행 버튼이 꺼지고 예상 규모 줄에 `고른 영역에 실행할 SQL이 없습니다. 선택을 풀면 전체를 실행합니다.`가 보입니다.
 - `F5`는 DB 탐색기에 포커스가 있으면 실행이 아니라 탐색기 새로고침입니다. `Ctrl+Enter`(macOS `Cmd+Enter`)는 포커스와 상관없이 실행입니다.
