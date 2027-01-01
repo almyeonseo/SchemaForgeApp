@@ -351,6 +351,7 @@ def main():
     (OUT / "docs" / "search.json").write_text(json.dumps(found, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     urls = "".join(f"<url><loc>{u}</loc></url>\n" for u in [site, site + "releases/", *map(url, pages)])
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8", newline="\n")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site}sitemap.xml\n", encoding="utf-8", newline="\n")
     print(f"_site에 설명서 {len(pages)}쪽, 검색 항목 {len(found)}개를 만들었다")
 
 if __name__ == "__main__": main()
