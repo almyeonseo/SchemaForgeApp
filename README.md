@@ -42,7 +42,7 @@ DB 관리자, 정의서를 만드는 개발자, 처음 보는 DB를 파악해야
 
 [최신 릴리스](https://github.com/almyeonseo/SchemaForgeApp/releases/latest)의 **Assets**에서
 OS에 맞는 파일을 받으세요. 모두 .NET 런타임이 들어 있어 따로 설치할 필요가 없습니다.
-설치하기 전에 [사용 조건](TERMS.md)을 읽고, 동의하는 경우에만 설치하세요.
+설치하기 전에 [사용 조건](TERMS.md)을 읽고 동의하는 경우에만 설치하세요. 앱을 처음 켤 때도 동의하는지 묻습니다.
 Assets 맨 아래의 "Source code" 압축에는 이 안내문만 들어 있으니 받을 필요가 없습니다.
 
 | OS | 받기 쉬운 형식 | zip |
