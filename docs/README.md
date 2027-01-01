@@ -36,7 +36,7 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 |  | [2.18 전체 ERD 보기](comments-erd.md#218-전체-erd-보기) | DB 전체의 ERD를 그리고 이미지로 저장하기 |
 | 3. 파일로 주고받기 | [3.1 내보내기](import-export.md) | 두 파일 기능의 차이, CSV·Excel 내보내기(보이는 행만 포함) |
 |  | [3.2 가져오기](import.md) | Excel에서 고친 파일을 그리드에 채우고 확인한 뒤 저장하기 |
-|  | [3.3 정의서 내보내기](definition-export.md) | 개체를 골라 표제부를 갖춘 제출용 Excel 정의서 만들기 |
+|  | [3.3 정의서 내보내기](definition-export.md) | 개체와 양식을 골라 제출용 Excel 정의서 만들기, 내 양식 등록하기 |
 | 4. SQL 편집기 | [4.1 열기](sql-editor.md) | 편집기 여는 방법, `상위 1000개 행 선택`, 화면 구성 |
 |  | [4.2 실행하기](sql-editor-run.md) | 실행, 오류 표시, `GO` 일괄 처리 |
 |  | [4.3 예상 규모 줄](sql-editor-estimate.md) | 실행 전에 보는 예상 규모 줄과 `규모 확인` |
@@ -74,4 +74,4 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 > 저장하면 바로 그 DB의 `MS_Description` 확장 속성(MariaDB·MySQL은 개체의 `COMMENT`, PostgreSQL·Oracle은 `COMMENT ON`)이 바뀝니다. 처음에는 개발·테스트용 DB로
 > 연습하는 것이 좋습니다.
 
-이 설명서는 0.16.0 기준입니다. 화면이 설명과 다르면 [Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 알려 주세요.
+이 설명서는 0.17.0 기준입니다. 화면이 설명과 다르면 [Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 알려 주세요.

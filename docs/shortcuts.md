@@ -49,6 +49,7 @@ macOS에서는 대개 `Ctrl` 대신 `Cmd`를 누릅니다. 다른 점은 아래 
 | 모두 선택 | `Ctrl+A` | `Cmd+A` |
 | 찾기(결과 그리드에 포커스가 있으면 결과에서 찾기) | `Ctrl+F` | `Cmd+F` |
 | 바꾸기. 찾기 칸을 바꾸기 모드로 엽니다 | `Ctrl+H` | `Cmd+Option+F` |
+| 바꾸기 칸에서 다음 바꾸기 / 모두 바꾸기 | `Alt+R` / `Alt+A` | `Option+R` / `Option+A` |
 | 다음 / 이전 찾기 | `F3` / `Shift+F3` | `Cmd+G` / `Shift+Cmd+G` |
 | 검색창 닫기 | `Esc` | `Esc` |
 | 줄로 이동. 줄 번호(줄:열)를 넣으면 그 위치로 갑니다 | `Ctrl+G` | `Control+G` |
@@ -67,6 +68,7 @@ macOS에서는 대개 `Ctrl` 대신 `Cmd`를 누릅니다. 다른 점은 아래 
 | 줄 삭제. 클립보드는 바꾸지 않습니다 | `Ctrl+Shift+K` | `Cmd+Shift+K` |
 | 결과에서 고른 셀의 값 보기. 셀 더블클릭과 같습니다 | `Shift+Enter` | `Shift+Enter` |
 | 결과에서 고른 셀의 행을 세로로 보기 | `Alt+Enter` | `Option+Enter` |
+| 행 세로로 보기 창에서 이전 / 다음 행 | `PageUp` / `PageDown` | `PageUp` / `PageDown` |
 | 결과에서 고른 셀의 오른쪽 클릭 메뉴. 편집기에서는 커서 자리에 열립니다 | 메뉴 키 · `Shift+F10` | `Shift+F10` |
 
 결과 그리드에서는 아래 키도 씁니다([4.5](sql-editor-handling.md#45-결과-다루기)).
@@ -102,6 +104,7 @@ macOS에서는 대개 `Ctrl` 대신 `Cmd`를 누릅니다. 다른 점은 아래 
 | 검색 칸에서 검색 | `Enter` | `Enter` |
 | 검색 칸의 검색어 지우기(비어 있으면 창 닫기) | `Esc` | `Esc` |
 | 다음 / 이전 분류 탭 | `Ctrl+Tab` / `Ctrl+Shift+Tab` | `Control+Tab` / `Control+Shift+Tab` |
+| 양식 관리 창의 이름 칸에서 이름 바꾸기 | `Enter` | `Enter` |
 
 ### 연결 순서 편집 창
 
