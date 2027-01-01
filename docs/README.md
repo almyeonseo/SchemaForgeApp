@@ -74,4 +74,4 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 > 저장하면 바로 그 DB의 `MS_Description` 확장 속성(MariaDB·MySQL은 개체의 `COMMENT`, PostgreSQL·Oracle은 `COMMENT ON`)이 바뀝니다. 처음에는 개발·테스트용 DB로
 > 연습하세요.
 
-이 설명서는 0.18.0 기준입니다. 화면이 설명과 다르면 [Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 알려 주세요.
+이 설명서는 0.18.1 기준입니다. 화면이 설명과 다르면 [Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 알려 주세요.
