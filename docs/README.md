@@ -3,7 +3,7 @@
 SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이름과 설명을 달고, 정의서를 만들고, SQL을 실행하는 방법을
 작업 순서대로 정리했습니다.
 
-처음이면 [5분 만에 써 보기](#5분-만에-써-보기)를 따라 해 본 뒤 1장부터 읽습니다. DBMS마다 무엇을 저장하고 무엇을 읽기만 하는지는 [DBMS별 지원 표](../README.md#dbms별-지원-범위)에 있습니다. 앱에서는 **도움말 > 사용 설명서**(`F1`, macOS `Shift+Cmd+/`)로 엽니다.
+처음이면 [5분 만에 써 보기](#5분-만에-써-보기)를 따라 해 본 뒤 1장부터 읽으세요. DBMS마다 무엇을 저장하고 무엇을 읽기만 하는지는 [DBMS별 지원 표](../README.md#dbms별-지원-범위)에 있습니다. 앱에서는 **도움말 > 사용 설명서**(`F1`, macOS `Shift+Cmd+/`)로 엽니다.
 
 | 장 | 절 | 내용 |
 |---|---|---|
@@ -64,11 +64,11 @@ SchemaForge로 MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle 개체에 이�
 
 ## 5분 만에 써 보기
 
-1. [최신 릴리스](https://github.com/almyeonseo/SchemaForgeApp/releases/latest)에서 OS에 맞는 파일을 받아 설치합니다.
-2. 앱을 켜고 시작 페이지의 **새 DB 연결**을 눌러 서버를 등록합니다.
-3. 왼쪽 DB 탐색기에서 연결을 펼칩니다. 기본 DB는 처음부터 펼쳐져 있으니 그 아래 `테이블` 폴더를 더블클릭해 펼칩니다.
-4. 테이블 하나를 더블클릭하고 컬럼의 `이름` 칸을 두 번 클릭해 입력합니다.
-5. Windows `Ctrl+S` / macOS `Cmd+S`로 저장합니다. 바꾼 값은 아래 출력 창에 이전 값→새 값으로 남습니다.
+1. [최신 릴리스](https://github.com/almyeonseo/SchemaForgeApp/releases/latest)에서 OS에 맞는 파일을 받아 설치하세요.
+2. 앱을 켜고 시작 페이지의 **새 DB 연결**을 눌러 서버를 등록하세요.
+3. 왼쪽 DB 탐색기에서 연결을 펼치세요. 기본 DB는 처음부터 펼쳐져 있으니 그 아래 `테이블` 폴더를 더블클릭해 펼치세요.
+4. 테이블 하나를 더블클릭하고 컬럼의 `이름` 칸을 두 번 클릭해 입력하세요.
+5. Windows `Ctrl+S` / macOS `Cmd+S`로 저장하세요. 바꾼 값은 아래 출력 창에 이전 값→새 값으로 남습니다.
 
 > [!IMPORTANT]
 > 저장하면 바로 그 DB의 `MS_Description` 확장 속성(MariaDB·MySQL은 개체의 `COMMENT`, PostgreSQL·Oracle은 `COMMENT ON`)이 바뀝니다. 처음에는 개발·테스트용 DB로

@@ -41,8 +41,8 @@ DB 관리자, 정의서를 만드는 개발자, 처음 보는 DB를 파악해야
 ## 내려받기와 설치
 
 [최신 릴리스](https://github.com/almyeonseo/SchemaForgeApp/releases/latest)의 **Assets**에서
-OS에 맞는 파일을 받습니다. 모두 .NET 런타임이 들어 있어 따로 설치할 필요가 없습니다.
-Assets 맨 아래의 "Source code" 압축은 이 안내문뿐이라 받지 않습니다.
+OS에 맞는 파일을 받으세요. 모두 .NET 런타임이 들어 있어 따로 설치할 필요가 없습니다.
+Assets 맨 아래의 "Source code" 압축에는 이 안내문만 들어 있으니 받을 필요가 없습니다.
 
 | OS | 받기 쉬운 형식 | zip |
 |---|---|---|
@@ -52,24 +52,24 @@ Assets 맨 아래의 "Source code" 압축은 이 안내문뿐이라 받지 않�
 | Linux (x64) | `SchemaForge-<버전>-x86_64.AppImage` | `SchemaForge-<버전>-linux-x64.zip` |
 
 - **Windows**: setup.exe를 실행하면 관리자 권한 없이 설치되고 시작 메뉴에 등록됩니다(제거는
-  설정 > 앱). 서명하지 않은 설치 파일이라 SmartScreen이 경고하면 `추가 정보`를 누른 뒤 `실행`을 누릅니다. 설치 없이 쓰려면 zip을 받아 압축을 풀고 `SchemaForge.UI.exe`를 실행합니다.
-- **macOS**: 내 Mac이 어느 쪽인지는 Apple 메뉴 > **이 Mac에 관하여**의 `칩`(Apple M…이면 Apple Silicon) 또는 `프로세서`(Intel …) 칸에서 봅니다.
-  dmg를 열어 앱을 Applications로 끌어 넣습니다. zip은 Finder에서 더블클릭해
-  풉니다(터미널 `unzip`은 앱 서명을 깨뜨립니다). 서명·공증을 하지 않은 앱이라 처음 실행이
-  막히면 시스템 설정 > 개인정보 보호 및 보안에서 "그래도 열기"를 누릅니다.
-- **Linux**: AppImage는 실행 권한을 주고(`chmod +x`) 실행합니다. zip은 압축을 푼 자리에서 처음 한 번
+  설정 > 앱). 서명하지 않은 설치 파일이라 SmartScreen이 경고하면 `추가 정보`를 누른 뒤 `실행`을 누르세요. 설치 없이 쓰려면 zip을 받아 압축을 풀고 `SchemaForge.UI.exe`를 실행하세요.
+- **macOS**: 내 Mac이 어느 쪽인지는 Apple 메뉴 > **이 Mac에 관하여**의 `칩`(Apple M…이면 Apple Silicon) 또는 `프로세서`(Intel …) 칸에서 확인하세요.
+  dmg를 열어 앱을 Applications로 끌어 넣으세요. zip은 Finder에서 더블클릭해
+  푸세요(터미널 `unzip`은 앱 서명을 깨뜨립니다). 서명·공증을 하지 않은 앱이라 처음 실행이
+  막히면 시스템 설정 > 개인정보 보호 및 보안에서 "그래도 열기"를 누르세요.
+- **Linux**: AppImage는 실행 권한을 주고(`chmod +x`) 실행하세요. zip은 압축을 푼 자리에서 처음 한 번
   `sh install.sh`를 실행하면 실행 권한이 붙고 앱 메뉴에 등록됩니다.
 
-설치 파일은 이 저장소의 [Releases](https://github.com/almyeonseo/SchemaForgeApp/releases)에서만 받습니다.
+설치 파일은 이 저장소의 [Releases](https://github.com/almyeonseo/SchemaForgeApp/releases)에서만 받으세요.
 
 ---
 
 ## 업데이트
 
 - 앱을 켤 때 한 번 이 저장소의 최신 릴리스를 확인하고 새 버전이 있으면 하단 상태바에 링크가 나타납니다.
-- **도움말 > 업데이트 확인**(macOS는 앱 메뉴)으로 직접 확인하면 결과가 상태바에 보입니다. 켤 때 확인하지 않으려면 설정에서 끕니다.
-- 확인에 실패하거나 인터넷이 안 되어도 앱은 그대로 씁니다.
-- 새 버전을 자동으로 내려받거나 설치하지는 않습니다. 링크에서 새 파일을 받아 설치합니다. Windows 설치판은 앱을 닫고 새 setup.exe로 덮어 설치하면 되고
+- **도움말 > 업데이트 확인**(macOS는 앱 메뉴)으로 직접 확인하면 결과가 상태바에 보입니다. 켤 때 확인하지 않으려면 설정에서 끄세요.
+- 확인에 실패하거나 인터넷이 안 되어도 앱은 그대로 쓸 수 있습니다.
+- 새 버전을 자동으로 내려받거나 설치하지는 않습니다. 링크에서 새 파일을 받아 설치하세요. Windows 설치판은 앱을 닫고 새 setup.exe로 덮어 설치하면 되고
   연결 프로필·설정·저장 이력과 저장된 비밀번호는 그대로 남습니다.
 - 버전마다 바뀐 점과 알려진 제약은 [Releases](https://github.com/almyeonseo/SchemaForgeApp/releases)의 각 릴리스에 있습니다.
 
@@ -114,7 +114,7 @@ MariaDB·MySQL은 개체의 `COMMENT`, PostgreSQL·Oracle은 `COMMENT ON`입니�
 - **변경분 스크립트**: 고친 값을 DB에 쓰지 않고 SQL 스크립트로 내보냅니다. 저장 권한이 없을 때 DBA에게 넘기면 됩니다.
 - **Excel 정의서**: 개체당 시트 하나씩 제출용 문서를 만듭니다. 기본 제공 양식에서 고르거나 회사 양식을 Excel 파일로 등록해 씁니다. Excel이 없어도 됩니다.
 - **CSV·Excel 가져오기**: 가져온 값은 그리드에만 채워지고 확인한 뒤 저장해야 DB에 반영됩니다.
-- **SQL 편집기**: 결과를 표로 보고 정렬·거르기 한 뒤 Excel·CSV로 저장합니다.
+- **SQL 편집기**: 결과를 표로 보고 정렬하거나 거른 뒤 Excel·CSV로 저장합니다.
 - **ERD**: 테이블 하나와 외래키로 바로 이어진 테이블을 등록한 이름으로 그립니다. DB 전체는 외래키로 이어진 관계 묶음으로 보거나, 전체 ERD로 그려 이미지로 저장합니다.
 - **코드 복사**: 테이블·뷰를 컬럼마다 이름과 설명을 주석으로 단 C#·Java 클래스로 복사합니다.
 - **DB 탐색기**: 한 연결 아래 같은 서버의 DB가 모두 보이고 개체명·컬럼명·이름으로 찾습니다. 연결 순서는 끌어서 바꿉니다.
@@ -127,10 +127,10 @@ MariaDB·MySQL은 개체의 `COMMENT`, PostgreSQL·Oracle은 `COMMENT ON`입니�
 
 - 서명·공증하지 않은 앱이라 처음 실행할 때 Windows SmartScreen과 macOS가 경고합니다(위 [내려받기와 설치](#내려받기와-설치)).
 - OS마다 확인한 범위가 다릅니다. Windows와 macOS(Apple Silicon)는 실제 기기에서 확인합니다. Linux는 실제 기기에서 확인하지 못한 화면이 남아 있고
-  SQL 편집기의 한글 조합 표시는 가상 화면에서만 확인했습니다. AppImage는 파일 구조까지 확인했고 실행해 보지는 않았습니다. Intel Mac용 dmg는 Apple Silicon의 Rosetta에서만 실행해 봤습니다.
-  문제가 있으면 [Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 알려 주면 고칩니다.
-- DBMS마다 할 수 있는 일이 다릅니다. 위 [지원 범위](#dbms별-지원-범위) 표와 각 릴리스의 "알려진 제약"을 봅니다.
-- **저장은 실제 서버의 코멘트를 바꿉니다.** 처음에는 개발·테스트용 DB로 연습합니다. 한 연결 아래 같은 서버의 DB가 모두 보이므로 운영 DB 노드를 고르지 않았는지 확인합니다.
+  SQL 편집기의 한글 조합 표시는 가상 화면에서만 확인했습니다. AppImage도 가상 화면에서만 실행해 봤습니다. Intel Mac용 dmg는 Apple Silicon의 Rosetta에서만 실행해 봤습니다.
+  문제가 있으면 [Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 알려 주시면 고치겠습니다.
+- DBMS마다 할 수 있는 일이 다릅니다. 위 [지원 범위](#dbms별-지원-범위) 표와 각 릴리스의 "알려진 제약"을 확인하세요.
+- **저장은 실제 서버의 코멘트를 바꿉니다.** 처음에는 개발·테스트용 DB로 연습하세요. 한 연결 아래 같은 서버의 DB가 모두 보이므로 운영 DB 노드를 고르지 않았는지 확인하세요.
 
 ---
 
@@ -141,7 +141,7 @@ MariaDB·MySQL은 개체의 `COMMENT`, PostgreSQL·Oracle은 `COMMENT ON`입니�
 - **비밀번호 보호 수준**: 연결 비밀번호는 AES-256-GCM으로 암호화해 저장하고 키는 설치별로
   무작위로 만들어 DB 파일 옆에 둡니다. DB 파일이 실수로 노출됐을 때 평문 유출을 막는 수준이며
   OS 보안 저장소(Keychain 등)와는 연동하지 않습니다.
-- **데이터 위치**: 연결 프로필, 설정, 저장 이력, 전체 ERD에서 옮긴 배치는 아래 폴더의 `SchemaForge.db`에, 예상하지 못한 오류는
+- **데이터 위치**: 연결 프로필, 설정, 저장 이력, 등록한 정의서 양식, 전체 ERD에서 옮긴 배치는 아래 폴더의 `SchemaForge.db`에, 예상하지 못한 오류는
   같은 폴더의 `logs/error.log`에 남습니다(**도움말 > 오류 로그 폴더 열기**).
 
   | OS | 폴더 |
@@ -161,6 +161,6 @@ MariaDB·MySQL은 개체의 `COMMENT`, PostgreSQL·Oracle은 `COMMENT ON`입니�
 
 ## 문의·버그 제보
 
-[Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 남깁니다. 오류가 났다면
-`logs/error.log`를 함께 붙여 주면 원인을 찾기 쉽습니다(연결 문자열의 비밀번호는
+[Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 남겨 주세요. 오류가 났다면
+`logs/error.log`를 함께 붙여 주시면 원인을 찾기 쉽습니다(연결 문자열의 비밀번호는
 지운 뒤 기록됩니다).
