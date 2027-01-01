@@ -1,4 +1,4 @@
-"""소개 사이트와 설명서, 릴리스 노트를 _site에 만든다: python site/build.py
+"""소개 사이트와 설명서, 릴리스 노트, 사용 조건을 _site에 만든다: python site/build.py
 
 설명서 원문은 docs/*.md 그대로다. 목차와 절 설명은 docs/README.md의 표에서, 위 메뉴·색·테마는 index.html에서 가져온다.
 릴리스 노트는 GitHub 릴리스 글에서 가져온다. 읽지 못하면 실패해 지금 배포된 사이트가 남는다.
@@ -254,6 +254,40 @@ h1 {{ font-size: clamp(2rem, 4.4vw, 3.5rem); margin: 12px 0 20px; }}
 </html>
 """
 
+def page(path, title, desc, main):
+    """설명서 밖의 쪽(릴리스 노트, 사용 조건) 하나."""
+    title += " | SchemaForge"
+    head = up(cut(r'<header class="top">.*?</header>\n<script>.*?</script>')).replace('href="docs/"', 'href="../docs/"').replace(f'<a href="../{path}/">', f'<a href="../{path}/" aria-current="true">')
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{site}{path}/">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{site}{path}/">
+{share}
+<link rel="icon" type="image/svg+xml" href="../images/logo-small.svg">
+{colors}
+{fonts}
+<style>{base_css}</style>
+<link rel="stylesheet" href="../docs/docs.css">
+{dark}
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+{head}
+<main id="main" class="news">
+{main}
+</main>
+{up(cut(r"<footer>.*?</footer>")).replace('href="docs/"', 'href="../docs/"')}
+</body>
+</html>
+"""
+
 def releases(pages):
     """releases/index.html. 최근 다섯 버전의 바뀐 점을 보인다."""
     token = os.environ.get("GITHUB_TOKEN")  # 배포 서버는 주소를 함께 써서 토큰 없이는 조회 한도에 걸릴 수 있다
@@ -275,40 +309,17 @@ def releases(pages):
         items.append(f"""<details{"" if k else " open"}><summary><h2 id="{ver}">{ver}</h2><time datetime="{day:%Y-%m-%d}">{day:%Y년} {day.month}월 {day.day}일</time><span>{inline(intro)}</span></summary>
 <div class="doc">{blocks(md.split(chr(10)), used)}
 <p><a href="{rel["html_url"]}">알려진 제약과 전체 글 보기(GitHub)</a></p></div></details>""")
-    title, desc = "릴리스 노트 | SchemaForge", "SchemaForge의 새 버전에서 바뀐 점을 버전마다 모았습니다."
-    head = up(cut(r'<header class="top">.*?</header>\n<script>.*?</script>')).replace('href="docs/"', 'href="../docs/"').replace('<a href="../releases/">', '<a href="../releases/" aria-current="true">')
-    return f"""<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="{site}releases/">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
-<meta property="og:url" content="{site}releases/">
-{share}
-<link rel="icon" type="image/svg+xml" href="../images/logo-small.svg">
-{colors}
-{fonts}
-<style>{base_css}</style>
-<link rel="stylesheet" href="../docs/docs.css">
-{dark}
-</head>
-<body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-{head}
-<main id="main" class="news">
-<h1>릴리스 노트</h1>
+    return page("releases", "릴리스 노트", "SchemaForge의 새 버전에서 바뀐 점을 버전마다 모았습니다.", f"""<h1>릴리스 노트</h1>
 <p class="lead">버전마다 새로워진 점을 소개합니다. 새 버전은 <a href="../index.html#get">내려받기</a>에서 받으세요.</p>
 {"".join(items)}
-<p class="more"><a href="{REPO}/releases">이전 버전 모두 보기(GitHub)</a></p>
-</main>
-{up(cut(r"<footer>.*?</footer>")).replace('href="docs/"', 'href="../docs/"')}
-</body>
-</html>
-"""
+<p class="more"><a href="{REPO}/releases">이전 버전 모두 보기(GitHub)</a></p>""")
+
+def terms():
+    """terms/index.html. 원문은 TERMS.md다."""
+    head, rest = read("TERMS.md").split("\n\n", 2)[1:]
+    return page("terms", "사용 조건", "SchemaForge를 쓰거나 나눠 줄 때의 조건입니다.", f"""<h1>사용 조건</h1>
+<p class="lead">{inline(head)}</p>
+<div class="doc">{blocks(rest.split(chr(10)), {})}</div>""")
 
 def entries(k, body):
     """검색 자료: 제목마다 하나씩."""
@@ -342,14 +353,16 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     (OUT / "docs").mkdir(parents=True)
     (OUT / "releases").mkdir()
+    (OUT / "terms").mkdir()
     (OUT / "releases" / "index.html").write_text(news, encoding="utf-8", newline="\n")
+    (OUT / "terms" / "index.html").write_text(terms(), encoding="utf-8", newline="\n")
     shutil.copy(ROOT / "index.html", OUT)
     shutil.copytree(ROOT / "images", OUT / "images")
     (OUT / "404.html").write_text(missing(), encoding="utf-8", newline="\n")
     for f in ("docs.css", "docs.js"): shutil.copy(ROOT / "site" / f, OUT / "docs")
     for n, p in pages.items(): (OUT / "docs" / n).write_text(p, encoding="utf-8", newline="\n")
     (OUT / "docs" / "search.json").write_text(json.dumps(found, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    urls = "".join(f"<url><loc>{u}</loc></url>\n" for u in [site, site + "releases/", *map(url, pages)])
+    urls = "".join(f"<url><loc>{u}</loc></url>\n" for u in [site, site + "releases/", site + "terms/", *map(url, pages)])
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8", newline="\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site}sitemap.xml\n", encoding="utf-8", newline="\n")
     print(f"_site에 설명서 {len(pages)}쪽, 검색 항목 {len(found)}개를 만들었다")

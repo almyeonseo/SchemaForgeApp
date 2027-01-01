@@ -123,6 +123,7 @@ kbd { display: inline-block; font: 500 .8em/1.55 var(--sans); padding: 0 .5em; m
 .news time { grid-row: 2; color: var(--soft); font-size: .92rem; }
 .news summary span { grid-area: 1 / 2 / 3; padding-top: 4px; }
 .news .doc { max-width: none; padding: 0 0 32px 172px; }
+.news > .doc { padding-left: 0; }
 .news .doc h3:first-child { margin-top: 12px; }
 .news .more { border-top: 1px solid var(--rule); padding-top: 24px; }
 
