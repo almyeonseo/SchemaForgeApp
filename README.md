@@ -1,10 +1,10 @@
 # SchemaForge
 
-데이터베이스 개체에 업무 코멘트를 붙이고 관리하는 데스크톱 앱입니다.
-코멘트에는 업무에서 부르는 이름(`Orders` → `주문`)과 설명이 들어갑니다. MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle에 연결할 수 있고 Windows / macOS / Linux에서 씁니다.
+테이블과 컬럼의 업무 이름(`Orders` → `주문`)을 관리하고, 그 이름으로 Excel 정의서와 ERD, 코드 주석을 만드는 데스크톱 앱입니다.
+이름과 설명은 DB의 코멘트로 저장합니다. MS SQL Server·MariaDB·MySQL·PostgreSQL·Oracle에 연결할 수 있고 Windows / macOS / Linux에서 씁니다.
 
 트리에서 DB 개체를 열어 그리드에서 이름·설명을 고치고, 바뀐 행만 저장합니다.
-저장한 코멘트는 제출용 Excel 정의서로 내보낼 수 있습니다. DB를 직접 조회하는 SQL 편집기도 있습니다.
+DB를 직접 조회하는 SQL 편집기도 있습니다.
 
 ![메인 화면](images/main-screen.png)
 
@@ -60,7 +60,7 @@ Assets 맨 아래의 "Source code" 압축에는 이 안내문만 들어 있으�
 - **Linux**: AppImage는 실행 권한을 주고(`chmod +x`) 실행하세요. zip은 압축을 푼 자리에서 처음 한 번
   `sh install.sh`를 실행하면 실행 권한이 붙고 앱 메뉴에 등록됩니다.
 
-설치 파일은 이 저장소의 [Releases](https://github.com/almyeonseo/SchemaForgeApp/releases)에서만 받으세요.
+공식 설치 파일은 이 저장소의 [Releases](https://github.com/almyeonseo/SchemaForgeApp/releases)에만 올립니다.
 
 ---
 
@@ -89,7 +89,7 @@ MariaDB·MySQL은 개체의 `COMMENT`, PostgreSQL·Oracle은 `COMMENT ON`입니�
 | 코드 복사 | 테이블·뷰·프로시저 | 테이블·뷰 | 테이블·뷰 | 테이블·뷰 |
 | 테이블 `CREATE` 문 열기 | ✓ | ✓ | — | ✓(권한이 있을 때) |
 | SQL 편집기 | 쓰기, 실패하면 롤백 | 조회 전용 | 조회 전용 | 조회 전용 |
-| 확인한 버전 | — | MariaDB 10.11·12.0 이상, MySQL 8.4 | 17 | 23ai |
+| 확인한 버전 | 2019, 2022 | MariaDB 10.11·12.0 이상, MySQL 8.4 | 17 | 23ai |
 
 - 정의서 내보내기, 작성률, 저장 이력, 다른 DB·파일과 비교, 변경분 스크립트, CSV·Excel 주고받기, ERD(관계 묶음·전체 ERD 포함)는 다섯 DBMS에서 모두 됩니다.
 - 조회 전용 편집기에서도 탭의 `쓰기 허용`을 켜면 쓰기를 실행할 수 있습니다. SQL Server만 실행 전에 `규모 확인`으로 예상 영향 규모를 봅니다.
@@ -128,7 +128,7 @@ MariaDB·MySQL은 개체의 `COMMENT`, PostgreSQL·Oracle은 `COMMENT ON`입니�
 - 서명·공증하지 않은 앱이라 처음 실행할 때 Windows SmartScreen과 macOS가 경고합니다(위 [내려받기와 설치](#내려받기와-설치)).
 - OS마다 확인한 범위가 다릅니다. Windows와 macOS(Apple Silicon)는 실제 기기에서 확인합니다. Linux는 실제 기기에서 확인하지 못한 화면이 남아 있고
   SQL 편집기의 한글 조합 표시는 가상 화면에서만 확인했습니다. AppImage도 가상 화면에서만 실행해 봤습니다. Intel Mac용 dmg는 Apple Silicon의 Rosetta에서만 실행해 봤습니다.
-  문제가 있으면 [Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 알려 주시면 고치겠습니다.
+  문제가 있으면 [Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 알려 주세요.
 - DBMS마다 할 수 있는 일이 다릅니다. 위 [지원 범위](#dbms별-지원-범위) 표와 각 릴리스의 "알려진 제약"을 확인하세요.
 - **저장은 실제 서버의 코멘트를 바꿉니다.** 처음에는 개발·테스트용 DB로 연습하세요. 한 연결 아래 같은 서버의 DB가 모두 보이므로 운영 DB 노드를 고르지 않았는지 확인하세요.
 
@@ -164,3 +164,6 @@ MariaDB·MySQL은 개체의 `COMMENT`, PostgreSQL·Oracle은 `COMMENT ON`입니�
 [Issues](https://github.com/almyeonseo/SchemaForgeApp/issues)에 남겨 주세요. 오류가 났다면
 `logs/error.log`를 함께 붙여 주시면 원인을 찾기 쉽습니다(연결 문자열의 비밀번호는
 지운 뒤 기록됩니다).
+
+Issues의 글은 누구나 볼 수 있습니다. 비밀번호나 개인정보, 공개하면 안 되는 서버 정보는 적지 마세요.
+`error.log`에도 그런 내용이 없는지 확인한 뒤 붙이세요.

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SchemaForge: 암호 같은 컬럼명에 업무 이름을 붙입니다</title>
-<meta name="description" content="데이터베이스의 테이블과 컬럼에 업무 이름과 설명을 붙이고 Excel 정의서로 내보내는 무료 데스크톱 앱. SQL Server, MariaDB, MySQL, PostgreSQL, Oracle을 지원합니다.">
+<meta name="description" content="데이터베이스 테이블과 컬럼의 업무 이름을 관리하고, 그 이름으로 Excel 정의서와 ERD, 코드 주석을 만드는 무료 데스크톱 앱. SQL Server, MariaDB, MySQL, PostgreSQL, Oracle을 지원합니다.">
 <meta property="og:title" content="SchemaForge: 암호 같은 컬럼명에 업무 이름을 붙입니다">
-<meta property="og:description" content="테이블과 컬럼에 업무 이름을 붙이고 Excel 정의서로 내보내는 무료 데스크톱 앱">
+<meta property="og:description" content="테이블과 컬럼의 업무 이름을 관리하고, 그 이름으로 Excel 정의서와 ERD, 코드 주석을 만드는 무료 데스크톱 앱">
 <link rel="canonical" href="https://schemaforge.wde.kr/">
 <meta property="og:url" content="https://schemaforge.wde.kr/">
 <meta property="og:image" content="https://schemaforge.wde.kr/images/share.png">
@@ -181,7 +181,7 @@ button, input, select { font: inherit; color: inherit; }
 .safe dd { color: var(--soft); }
 
 /* § */
-.sect { text-align: center; }
+.sect { text-align: center; scroll-margin-top: 60px; }
 .sect .text { margin: 20px auto 0; }
 .anat { display: inline-flex; flex-wrap: wrap; justify-content: center; margin: clamp(48px, 6vw, 80px) auto; font-size: clamp(1.5rem, 4.3vw, 3.7rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.3; }
 .anat span { padding: .18em .3em; }
@@ -279,6 +279,7 @@ footer a { color: inherit; }
   .c-cov { --w: 520 !important; --h: 330 !important; }
   .c-col { --y: 262 !important; --w: 490 !important; --h: 214 !important; }
   .c-erd { --x: 291 !important; --y: 146 !important; --w: 500 !important; --h: 300 !important; }
+  .c-def-x { --w: 432 !important; --h: 298 !important; }
   .c-con { --x: 380 !important; --y: 84 !important; --w: 508 !important; --h: 107 !important; }
   .c-def { --y: 91 !important; --w: 530 !important; --h: 291 !important; }
   .c-his { --x: 806 !important; --w: 380 !important; }
@@ -321,12 +322,12 @@ applyTheme();
     <a class="logo" href="#main"><picture><source srcset="images/logo-dark.svg" media="(prefers-color-scheme: dark)" data-dark><img src="images/logo.svg" width="48" height="48" alt=""></picture>SchemaForge</a>
     <nav aria-label="주 메뉴">
       <a href="#try">체험</a>
-      <a href="#views">화면</a>
+      <a href="#views">기능</a>
       <a href="#safe">저장</a>
       <a href="#scope">지원 범위</a>
-      <a href="#qa">질문</a>
-      <a href="releases/">릴리스 노트</a>
+      <a href="#qa">자주 묻는 질문</a>
       <a href="docs/">설명서</a>
+      <a href="releases/">릴리스 노트</a>
     </nav>
     <label class="theme" title="테마" hidden>
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
@@ -360,7 +361,7 @@ applyTheme();
   <div class="merged" id="merged">
     <div class="pitch" id="pitch">
       <h1>암호 같은 컬럼명에<br><b>업무 이름</b>을 붙입니다.</h1>
-      <p class="text">SchemaForge는 테이블과 컬럼에 업무에서 부르는 이름과 설명을 붙이고 Excel 정의서로 내보내는 데스크톱 앱입니다.</p>
+      <p class="text">SchemaForge는 테이블과 컬럼의 업무 이름을 관리하고, 그 이름으로 Excel 정의서와 ERD, 코드 주석을 만드는 데스크톱 앱입니다.</p>
       <div class="acts">
         <a class="btn" id="cta" href="#get">무료로 내려받기</a>
         <a class="btn line" href="#try">직접 붙여 보기</a>
@@ -379,10 +380,10 @@ applyTheme();
     <h2>만든 이유</h2>
     <div>
       <p class="text">테이블과 컬럼의 이름은 미뤄 두었다가 정의서를 내거나 인수인계를 할 때 몰아서 채우는 경우가 많습니다. 빈 곳을 찾고, 같은 컬럼이 테이블마다 다르게 적혀 있으면 맞추고, 고친 값을 확인해서 DB에 넣어야 합니다.</p>
-      <p class="text">이 작업을 앱 하나로 끝내려고 SchemaForge를 만들었습니다.</p>
+      <p class="text">업무 이름을 한곳에서 관리하고, 그 이름으로 정의서까지 만들려고 SchemaForge를 만들었습니다.</p>
     </div>
   </div>
-  <figure class="in app"><div class="crop c-app" style="--x:0;--y:0;--w:1440;--h:820;--iw:1440;--ih:820"><img src="images/main-screen.png" width="1440" height="820" loading="lazy" alt="SchemaForge 메인 화면. 왼쪽 탐색기의 테이블 옆에 붙인 이름이 보이고, 오른쪽 표에서 컬럼마다 이름과 설명을 고칩니다. 고친 행은 주황색입니다."></div></figure>
+  <figure class="in app"><div class="crop c-app" style="--x:0;--y:0;--w:1440;--h:820;--iw:1440;--ih:820"><img src="images/main-screen.png" width="1440" height="820" loading="lazy" alt="SchemaForge 메인 화면. 왼쪽 탐색기의 테이블 옆에 붙인 이름이 보이고, 오른쪽 표에서 컬럼마다 이름과 설명을 고칩니다. 고친 행은 주황색입니다."></div><figcaption class="note">DB 탐색기에서 테이블을 열고 표에서 이름과 설명을 고칩니다. 고친 행은 주황색으로 보입니다.</figcaption></figure>
 </section>
 
 <section class="band try" id="try">
@@ -445,11 +446,11 @@ applyTheme();
 
 <section class="band" id="views">
   <div class="in">
-    <h2>주요 화면</h2>
+    <h2>주요 기능</h2>
     <div class="views">
       <figure class="wide">
         <div class="crop c-cov" style="--x:285;--y:101;--w:995;--h:509;--iw:1280;--ih:760"><img src="images/coverage.png" width="1280" height="760" loading="lazy" alt="작성률 화면. 테이블 85%, 컬럼 73%처럼 종류마다 작성률이 나오고 아래에 채울 곳이 남은 테이블이 보입니다."></div>
-        <figcaption><h3>DB별 작성률</h3><p>DB마다 작성률을 보여 주고 이름이 없는 개체와 이름이 서로 다른 컬럼을 모아 줍니다. 날짜별 추이도 기록하며 Excel 보고서로 저장할 수 있습니다.</p></figcaption>
+        <figcaption><h3>DB별 작성률</h3><p>DB마다 작성률을 보여 주고 이름이 없는 개체와 이름이 서로 다른 컬럼을 모아 줍니다. 날짜별 추이도 기록하고 Excel 보고서로 저장할 수도 있습니다.</p></figcaption>
       </figure>
       <figure>
         <div class="crop c-col" style="--x:285;--y:221;--w:560;--h:290;--iw:1280;--ih:760"><img src="images/column-name-document.png" width="1280" height="760" loading="lazy" alt="UserId 컬럼의 이름이 테이블마다 사용자번호와 회원번호로 갈린 것을 한 화면에 모은 모습."></div>
@@ -459,11 +460,30 @@ applyTheme();
         <div class="crop c-erd" style="--x:285;--y:142;--w:680;--h:352;--iw:1280;--ih:760"><img src="images/erd.png" width="1280" height="760" loading="lazy" alt="주문 테이블이 상품과 사용자 테이블을 참조하는 관계를 등록한 이름으로 그린 ERD."></div>
         <figcaption><h3>이름으로 보는 ERD</h3><p>고른 테이블과 외래키로 바로 이어진 테이블을 업무 이름으로 그립니다. DB 전체를 그릴 수도 있어 처음 보는 DB의 관계를 파악할 때 좋습니다.</p></figcaption>
       </figure>
+      <figure class="wide">
+        <div class="crop c-def-x" style="--x:0;--y:0;--w:1040;--h:480;--iw:1040;--ih:700"><img src="images/definition-export.png" width="1040" height="700" loading="lazy" alt="정의서 내보내기 창. 테이블 일곱 개 가운데 네 개를 골랐고, 오른쪽에서 표지형 양식을 선택하고 단계와 작업, 버전, 작성자를 적었습니다."></div>
+        <figcaption><h3>Excel 정의서</h3><p>테이블을 고르면 이름과 설명을 담은 Excel 정의서를 만듭니다. 양식은 다섯 가지를 기본으로 제공하고, 제출처 양식이 따로 있으면 Excel로 만들어 등록할 수 있습니다. <a href="docs/definition-export.html#내-양식-만들기">양식 만드는 방법</a></p></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section class="band safe" id="safe">
+<section class="band sect" id="safe" style="padding-top:0">
+  <div class="in">
+    <h2>이름이 저장되는 곳</h2>
+    <p class="text">이름과 설명을 묶어 DB의 코멘트로 저장합니다. 실제 테이블명과 컬럼명은 바뀌지 않습니다. 별도 서버가 없고 쓰시던 다른 DB 도구에서도 같은 값이 보입니다.</p>
+    <div class="anat">
+      <span class="n">주문<small>이름</small></span><span class="s"><i>§</i><small>구분자</small></span><span>주문 내역을 담는 테이블<small>설명</small></span>
+    </div>
+    <dl class="spots">
+      <div><dt>MS SQL Server</dt><dd>MS_Description</dd></div>
+      <div><dt>MariaDB, MySQL</dt><dd>COMMENT</dd></div>
+      <div><dt>PostgreSQL, Oracle</dt><dd>COMMENT ON</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band safe">
   <div class="in">
     <div>
       <h2>저장과 되돌리기</h2>
@@ -481,32 +501,20 @@ applyTheme();
   </div>
 </section>
 
-<section class="band sect">
-  <div class="in">
-    <h2>이름이 저장되는 곳</h2>
-    <p class="text">이름과 설명을 묶어 DB의 코멘트로 저장합니다. 별도 서버가 없고 쓰시던 다른 DB 도구에서도 같은 값이 보입니다.</p>
-    <div class="anat">
-      <span class="n">주문<small>이름</small></span><span class="s"><i>§</i><small>구분자</small></span><span>주문 내역을 담는 테이블<small>설명</small></span>
-    </div>
-    <dl class="spots">
-      <div><dt>MS SQL Server</dt><dd>MS_Description</dd></div>
-      <div><dt>MariaDB, MySQL</dt><dd>COMMENT</dd></div>
-      <div><dt>PostgreSQL, Oracle</dt><dd>COMMENT ON</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="band" style="padding-top:0">
+<section class="band">
   <div class="in more">
     <h2>그 밖의 기능</h2>
-    <dl>
-      <div><dt>Excel에서 붙여넣기</dt><dd>복사한 이름과 설명 열을 붙여 넣습니다. 빈 셀은 있던 값을 지우지 않습니다.</dd></div>
-      <div><dt>다른 DB, 파일과 비교</dt><dd>개발 DB나 내보낸 파일과 비교해 값이 다르거나 비어 있는 항목만 모아 줍니다.</dd></div>
-      <div><dt>찾아 바꾸기</dt><dd>보이는 행의 이름과 설명을 한꺼번에 바꿉니다.</dd></div>
-      <div><dt>SQL 편집기</dt><dd>조회 결과를 정렬하고 거른 뒤 Excel이나 CSV로 저장합니다.</dd></div>
-      <div><dt>코드 복사</dt><dd>이름과 설명을 주석으로 단 C#, Java 클래스를 복사합니다.</dd></div>
-      <div><dt>DB 탐색기</dt><dd>같은 서버의 DB를 한 트리에서 보고 붙인 이름으로도 검색합니다.</dd></div>
-    </dl>
+    <div>
+      <dl>
+        <div><dt>Excel에서 붙여넣기</dt><dd>복사한 이름과 설명 열을 붙여 넣습니다. 빈 셀은 있던 값을 지우지 않습니다.</dd></div>
+        <div><dt>다른 DB, 파일과 비교</dt><dd>개발 DB나 내보낸 파일과 비교해 값이 다르거나 비어 있는 항목만 모아 줍니다.</dd></div>
+        <div><dt>찾아 바꾸기</dt><dd>보이는 행의 이름과 설명을 한꺼번에 바꿉니다.</dd></div>
+        <div><dt>SQL 편집기</dt><dd>조회 결과를 정렬하고 거른 뒤 Excel이나 CSV로 저장합니다.</dd></div>
+        <div><dt>코드 복사</dt><dd>이름과 설명을 주석으로 단 C#, Java 클래스를 복사합니다.</dd></div>
+        <div><dt>DB 탐색기</dt><dd>같은 서버의 DB를 한 트리에서 보고 붙인 이름으로도 검색합니다.</dd></div>
+      </dl>
+      <p class="note">나머지 기능과 자세한 사용법은 <a href="docs/">사용 설명서</a>에 있습니다.</p>
+    </div>
   </div>
 </section>
 
@@ -519,6 +527,7 @@ applyTheme();
         <thead><tr><th scope="col">코멘트 대상</th><th scope="col">MS SQL Server</th><th scope="col">MariaDB, MySQL</th><th scope="col">PostgreSQL</th><th scope="col">Oracle</th></tr></thead>
         <tbody id="mx"></tbody>
         <tfoot>
+          <tr><th scope="row">확인한 버전</th><td>2019, 2022</td><td>MariaDB 10.11, 12.0&nbsp;이상<br>MySQL 8.4</td><td>17</td><td>23ai</td></tr>
           <tr><th scope="row">저장 단위</th><td>한 트랜잭션</td><td>테이블마다, 실패하면 멈춤</td><td>한 트랜잭션</td><td>한 건씩, 실패하면 멈춤</td></tr>
           <tr><th scope="row">길이 한도</th><td>7,500바이트</td><td>테이블 2,048자<br>컬럼 1,024자<br>프로시저, 함수 21,845자</td><td>없음</td><td>4,000바이트</td></tr>
         </tfoot>
@@ -532,12 +541,16 @@ applyTheme();
   <div class="in qa">
     <h2>자주 묻는<br>질문</h2>
     <div>
-      <details open><summary>운영 DB에 바로 써도 되나요?</summary><p>저장하면 실제 서버의 코멘트가 바뀝니다. 처음에는 개발용이나 테스트용 DB로 연습하세요. 같은 서버의 DB가 한 연결 아래 모두 보이므로, 저장하기 전에 운영 DB를 고르지 않았는지 확인해 주세요.</p></details>
-      <details><summary>DB 정보가 밖으로 나가나요?</summary><p>아니요. 자체 서버가 없고 사용 통계도 보내지 않습니다. 인터넷에는 GitHub에서 최신 버전을 확인할 때만 접속합니다. 연결 비밀번호는 암호화해 PC에 저장하지만 OS 보안 저장소(Keychain 등)와는 연동하지 않습니다.</p></details>
-      <details><summary>무료인가요?</summary><p>네, 개인과 회사 모두 무료로 내려받아 쓰실 수 있습니다.</p></details>
+      <details open><summary>운영 DB에 바로 써도 되나요?</summary><p>저장하면 실제 서버의 코멘트가 바뀝니다. 처음에는 개발용이나 테스트용 DB로 연습하세요. 같은 서버의 DB가 한 연결 아래 모두 보이므로, 저장하기 전에 운영 DB를 고르지 않았는지 확인해 주세요. 잘못 저장했다면 저장 이력에서 이전 값을 찾아 다시 저장할 수 있습니다.</p></details>
+      <details><summary>이미 적어 둔 코멘트는 어떻게 되나요?</summary><p>그대로 남습니다. 기존 코멘트는 이름 칸에 보이고, 고친 행만 새로 저장합니다. 세로줄(|) 같은 기호로 이름과 설명을 나눠 쓰고 있었다면 연결 설정에서 구분자를 바꾸세요.</p></details>
+      <details><summary>읽기 권한만 있어도 쓸 수 있나요?</summary><p>네. 이름을 보고 정의서를 내보낼 수 있습니다. 고친 값은 SQL 파일로 내보내 DBA에게 맡기면 됩니다.</p></details>
+      <details><summary>여러 사람이 함께 써도 되나요?</summary><p>네. 이름이 DB에 저장되므로 모두 같은 값을 봅니다. 다른 사람이 먼저 저장했다면 저장하기 직전에 알려 줍니다. 저장 이력은 각자의 PC에만 남습니다.</p></details>
+      <details><summary>DB 정보가 밖으로 나가나요?</summary><p>아니요. 자체 서버가 없고 사용 통계도 보내지 않습니다. 인터넷에는 GitHub에서 최신 버전을 확인할 때만 접속합니다. 연결 비밀번호는 암호화해 PC에 저장합니다. 다만 이 PC의 파일을 볼 수 있는 사람은 비밀번호를 풀 수 있으니 공용 PC에서는 주의하세요.</p></details>
+      <details><summary>인터넷이 안 되는 PC에서도 쓸 수 있나요?</summary><p>네. DB에 연결만 되면 쓸 수 있고 새 버전 확인만 안 됩니다. 설치 파일은 다른 PC에서 받아 옮기세요.</p></details>
+      <details><summary>회사에서 써도 무료인가요?</summary><p>네. 개인과 회사, 공공기관 모두 무료로 쓸 수 있습니다. 회원 가입과 광고가 없고, 기능도 제한하지 않습니다.</p></details>
       <details><summary>Excel이 있어야 하나요?</summary><p>아니요. Excel이 없는 PC에서도 Excel 정의서를 만듭니다.</p></details>
-      <details><summary>운영체제마다 똑같이 동작하나요?</summary><p>Windows와 macOS(Apple Silicon)는 실제 기기에서 확인합니다. Intel Mac용 파일은 Apple Silicon의 Rosetta에서만 실행해 봤고, Linux에는 실제 기기에서 확인하지 못한 화면이 남아 있습니다. 문제가 있으면 알려 주세요.</p></details>
-      <details><summary>지원하지 않는 것은 무엇인가요?</summary><p>테이블 구조를 바꾸는 DDL 관리, 편집 잠금, 여러 사람의 변경 이력, Oracle 패키지 안의 프로시저와 함수는 지원하지 않습니다.</p></details>
+      <details><summary>운영체제마다 똑같이 동작하나요?</summary><p>Windows와 macOS(Apple Silicon)는 실제 기기에서 확인합니다. Intel Mac용 파일은 Apple Silicon의 Rosetta에서만 실행해 봤고, Linux에는 실제 기기에서 확인하지 못한 화면이 남아 있습니다. 문제가 있으면 <a href="https://github.com/almyeonseo/SchemaForgeApp/issues">문의 페이지</a>에 알려 주세요.</p></details>
+      <details><summary>지원하지 않는 것은 무엇인가요?</summary><p>테이블 구조를 바꾸는 기능(DDL 관리), 다른 사람이 동시에 고치지 못하게 막는 기능, 여러 사람의 변경 이력을 모아 보는 기능은 없습니다. Oracle 패키지 안의 프로시저와 함수도 지원하지 않습니다.</p></details>
     </div>
   </div>
 </section>
@@ -556,7 +569,9 @@ applyTheme();
     <div class="first">
       <p><b>Windows</b><br>서명하지 않은 파일이라 SmartScreen이 경고할 수 있습니다. 추가 정보를 누른 뒤 실행을 누르세요.</p>
       <p><b>macOS</b><br>처음 실행이 막히면 시스템 설정의 개인정보 보호 및 보안에서 "그래도 열기"를 누르세요.</p>
-      <p><b>Linux</b><br>AppImage에 실행 권한을 준 뒤(<code>chmod +x</code>) 실행하세요. <a href="https://github.com/almyeonseo/SchemaForgeApp#내려받기와-설치">zip과 자세한 설치 방법</a></p>
+      <p><b>Linux</b><br>AppImage에 실행 권한을 준 뒤(<code>chmod +x</code>) 실행하세요. <a href="docs/getting-started.html#11-설치">zip과 자세한 설치 방법</a></p>
+      <p><b>처음 쓸 때</b><br>설치한 뒤 설명서의 <a href="docs/#5분-만에-써-보기">5분 만에 써 보기</a>를 따라 해 보세요.</p>
+      <p><b>1.x를 쓰고 있을 때</b><br>버전 번호를 1.x에서 0.x로 다시 매겼습니다. 새 버전 알림이 뜨지 않으니 여기서 직접 받아 설치하세요.</p>
     </div>
   </div>
 </section>
