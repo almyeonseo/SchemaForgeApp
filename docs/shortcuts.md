@@ -30,7 +30,7 @@ macOS에서는 대개 `Ctrl` 대신 `Cmd`를 누릅니다. 다른 점은 아래 
 | 다음 / 이전 문서 탭 | `Ctrl+PageDown` / `Ctrl+PageUp` | `Shift+Cmd+]` / `Shift+Cmd+[` |
 | 라이트·다크 테마 바꾸기 | `Ctrl+T` | `Control+Cmd+T` |
 | 설정 | `Ctrl+,` | `Cmd+,` |
-| 사용 설명서 열기 | `F1` | `Shift+Cmd+/` |
+| 사용 설명서 열기 | `F1` | `F1` |
 | 이름이 비어 있는 다음 / 이전 항목 (코멘트 문서) | `F8` / `Shift+F8` | `Cmd+'` / `Shift+Cmd+'` |
 | 종료 | `Alt+F4` | `Cmd+Q` |
 
