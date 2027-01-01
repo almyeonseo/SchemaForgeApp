@@ -65,6 +65,7 @@ button, input, select { font: inherit; color: inherit; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
 .logo img { display: block; width: 32px; height: 32px; }
 .top nav { margin-left: auto; display: flex; gap: 28px; font-size: .95rem; }
+@media (max-width: 1100px) { .top nav { gap: 16px; } }
 .top nav a { color: var(--soft); text-decoration: none; }
 .top nav a:hover { color: var(--ink); }
 .top .btn { min-height: 38px; padding: 0 18px; font-size: .95rem; }
@@ -321,9 +322,9 @@ applyTheme();
   <div class="in">
     <a class="logo" href="#main"><picture><source srcset="images/logo-dark.svg" media="(prefers-color-scheme: dark)" data-dark><img src="images/logo.svg" width="48" height="48" alt=""></picture>SchemaForge</a>
     <nav aria-label="주 메뉴">
-      <a href="#try">체험</a>
-      <a href="#views">기능</a>
-      <a href="#safe">저장</a>
+      <a href="#try">체험해 보기</a>
+      <a href="#views">주요 기능</a>
+      <a href="#safe">저장 방식</a>
       <a href="#scope">지원 범위</a>
       <a href="#qa">자주 묻는 질문</a>
       <a href="docs/">설명서</a>
