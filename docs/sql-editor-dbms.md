@@ -1,6 +1,6 @@
-# 4. SQL 편집기: MariaDB·MySQL 연결
+# 4. SQL 편집기: MariaDB·MySQL 편집기
 
-[목차](README.md) · 이전: [4.10 파일로 저장·지난 탭](sql-editor-files.md) · 다음: [4.12 PostgreSQL 연결](sql-editor-postgresql.md)
+[목차](README.md) · 이전: [4.10 파일로 저장·지난 탭](sql-editor-files.md) · 다음: [4.12 PostgreSQL 편집기](sql-editor-postgresql.md)
 
 이 장의 단축키는 Windows·Linux 기준으로 적고 괄호에 macOS 키를 붙입니다. 전체 표는 [5.2 단축키](shortcuts.md#52-단축키)에 있습니다.
 
@@ -14,11 +14,11 @@
 - [4.8 편집 기능](sql-editor-editing.md#48-편집-기능)
 - [4.9 개체와 코멘트 연결](sql-editor-objects.md#49-개체와-코멘트-연결)
 - [4.10 파일로 저장·지난 탭](sql-editor-files.md#410-파일로-저장지난-탭)
-- [4.11 MariaDB·MySQL 연결](#411-mariadbmysql-연결)
-- [4.12 PostgreSQL 연결](sql-editor-postgresql.md#412-postgresql-연결)
-- [4.13 Oracle 연결](sql-editor-oracle.md#413-oracle-연결)
+- [4.11 MariaDB·MySQL 편집기](#411-mariadbmysql-편집기)
+- [4.12 PostgreSQL 편집기](sql-editor-postgresql.md#412-postgresql-편집기)
+- [4.13 Oracle 편집기](sql-editor-oracle.md#413-oracle-편집기)
 
-## 4.11 MariaDB·MySQL 연결
+## 4.11 MariaDB·MySQL 편집기
 
 MariaDB와 MySQL 연결에서도 같은 편집기를 씁니다. SQL Server 연결과 다른 점은 다음과 같습니다.
 

@@ -25,11 +25,11 @@ DB 탐색기에서 연결이나 그 아래 노드(DB·폴더·개체)를 먼저 
 
 ### MariaDB·MySQL SQL 편집기에서 `조회 전용 연결이라 쓰기·DDL은 실행하지 않았습니다.`가 뜹니다
 
-MariaDB·MySQL 탭은 기본으로 조회만 합니다. 쓰려면 탭 툴바의 `쓰기 허용`을 켜고 다시 실행하세요. DDL과 `COMMIT`은 그 앞까지 바로 반영되니 확인하고 실행하세요([4.11](sql-editor-dbms.md#411-mariadbmysql-연결)).
+MariaDB·MySQL 탭은 기본으로 조회만 합니다. 쓰려면 탭 툴바의 `쓰기 허용`을 켜고 다시 실행하세요. DDL과 `COMMIT`은 그 앞까지 바로 반영되니 확인하고 실행하세요([4.11](sql-editor-dbms.md#411-mariadbmysql-편집기)).
 
 ### PostgreSQL SQL 편집기에서 `조회 전용 연결이라 쓰기·DDL·COMMENT는 실행하지 않았습니다.`가 뜹니다
 
-PostgreSQL 탭은 기본으로 조회만 합니다. 쓰려면 탭 툴바의 `쓰기 허용`을 켜고 다시 실행하세요. 실패하면 DDL까지 모두 되돌립니다([4.12](sql-editor-postgresql.md#412-postgresql-연결)).
+PostgreSQL 탭은 기본으로 조회만 합니다. 쓰려면 탭 툴바의 `쓰기 허용`을 켜고 다시 실행하세요. 실패하면 DDL까지 모두 되돌립니다([4.12](sql-editor-postgresql.md#412-postgresql-편집기)).
 
 ### Oracle SQL 편집기에서 `조회 전용 연결이라 쓰기·DDL·COMMIT은 실행하지 않았습니다.`가 뜹니다
 
