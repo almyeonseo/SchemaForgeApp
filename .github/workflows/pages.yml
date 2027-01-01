@@ -2,7 +2,7 @@ name: 사이트 배포
 on:
   push:
     branches: [main]
-    paths: [index.html, images/**, docs/**, site/**, .github/workflows/pages.yml]
+    paths: [index.html, images/**, docs/**, site/**, TERMS.md, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read
