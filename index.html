@@ -693,8 +693,9 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
       tr.append(el('td', '', i + 1), el('td', '', r.c), el('td', r.n ? '' : 'no', r.n || '(없음)'), el('td', '', r.t), el('td', '', r.d));
       return tr;
     }));
+    const xml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     $('cs').textContent = '/// <summary>주문</summary>\npublic class Orders\n{\n' + data.map(r =>
-      (r.n ? `    /// <summary>${[r.n, r.d].filter(Boolean).join(' - ')}</summary>` : '    // 한글명 없음' + (r.d && `\n    /// <summary>${r.d}</summary>`)) + `\n    public ${r.cs} ${r.c} { get; set; }`).join('\n\n') + '\n}';
+      (r.n ? `    /// <summary>${xml([r.n, r.d].filter(Boolean).join(' - '))}</summary>` : '    // 한글명 없음' + (r.d && `\n    /// <summary>${xml(r.d)}</summary>`)) + `\n    public ${r.cs} ${r.c} { get; set; }`).join('\n\n') + '\n}';
   };
 
   data.forEach(r => {
